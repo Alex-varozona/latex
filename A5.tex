@@ -1,0 +1,1048 @@
+%===============================================================================
+% MODULE A-5: CALCULUS II — INTEGRAL CALCULUS AND SERIES
+% Track A: Mathematics | Phase 5 of 15
+% Document ID: NSFC-BLUEPRINT-A5-RAW-v1.0
+% Version: 5.6.80| Publisher: NSFC Global Research Center IN
+%===============================================================================
+\renewcommand{\NSFCmodule}{A-5}%
+\renewcommand{\NSFCmodname}{Calculus II: Integral Calculus}%
+\renewcommand{\NSFCphase}{Phase 5 of 15}%
+\renewcommand{\NSFCversion}{5.6.80}%
+\chapter{Calculus II — Integral Calculus and Series}
+%===============================================================================
+% section 1 
+\section{Learning Objectives}
+%===============================================================================
+
+\begin{milestonebox}[Learning Objectives --- Module A-5]
+	Upon completing this module, the student will be able to:
+	\begin{enumerate}[label=\textbf{LO-\arabic*.}, leftmargin=*, nosep, itemsep=4pt]
+		\item State and apply \emph{both parts} of the Fundamental Theorem of Calculus,
+		distinguishing clearly between their roles and implications.
+		
+		\item Construct Riemann sums (left, right, midpoint, trapezoidal) for any
+		bounded function on a closed interval and compute the definite integral
+		as the limit of such sums.
+		
+		\item Execute integration by substitution, integration by parts, trigonometric
+		substitution, and partial fraction decomposition fluently and without
+		reference --- selecting the correct technique for any given integrand.
+		
+		\item Evaluate improper integrals with infinite limits or interior
+		discontinuities and determine convergence or divergence rigorously.
+		
+		\item Apply definite integration to compute areas between curves, volumes of
+		revolution (disk, washer, shell methods), arc lengths, and average values.
+		
+		\item Solve separable and first-order linear ordinary differential equations,
+		construct appropriate mathematical models, and interpret solutions in
+		financial and physical contexts.
+		
+		\item Determine the convergence or divergence of infinite series using the
+		Comparison, Ratio, Root, Integral, and Alternating Series Tests.
+		
+		\item Determine the interval and radius of convergence of a power series and
+		perform term-by-term differentiation and integration within that interval.
+		
+		\item Derive the Taylor and Maclaurin series for standard functions, compute
+		the remainder using Taylor's Inequality, and apply series truncation to
+		obtain polynomial approximations with controlled error.
+		
+		\item Connect integral calculus and series expansions to financial models,
+		including continuous compounding, option pricing integrals, bond duration,
+		and the approximation of complex payoff functions via Taylor series.
+	\end{enumerate}
+\end{milestonebox}
+\clearpage
+% ==================================================================================
+% section 2 	%===============================================================================
+\section{Conceptual Introduction and Motivation}
+%===============================================================================
+
+Differential calculus, covered in Module A-4, answers the question: \emph{how
+	does a function change instantaneously?} Integral calculus answers the inverse
+question: given information about rates of change, what can we recover about
+accumulated quantity? These two operations --- differentiation and integration
+--- are not merely related but are, in the deepest sense, inverses of one
+another. The Fundamental Theorem of Calculus makes this precise and is arguably
+the most important theorem in all of analysis.
+
+For the quantitative finance practitioner, integral calculus is not abstract
+machinery. It is the direct mathematical language of the following financial
+concepts:
+
+\begin{financebox}[Finance Connections at a Glance]
+	\begin{itemize}[nosep, itemsep=4pt]
+		\item \textbf{Continuous compounding:} The value of \$1 invested at rate $r$
+		for time $T$ is $e^{rT}$, derived by solving the ODE $dV/dt = rV$ --- an
+		equation arising directly from integration.
+		
+		and the entire machinery of probability theory rests on Lebesgue integration.
+		
+		\item \textbf{Option pricing:} The Black-Scholes formula is an integral of the
+		option payoff over a log-normal density. Stripping away the notation, it
+		is a carefully evaluated definite integral.
+		
+		\item \textbf{Bond pricing:} The price of a bond is the present value of its
+		cash flows --- a discrete sum that, in the continuous limit, becomes an integral.
+		
+		\item \textbf{Duration and convexity:} These sensitivity measures are weighted
+		integrals (or sums) of the bond's cash flow structure.
+		
+		\item \textbf{Fourier and Laplace transforms:} Techniques used in derivatives
+		pricing and algorithmic trading are built on improper integrals.
+	\end{itemize}
+\end{financebox}
+
+
+Series, too, are indispensable. The Taylor series is the universal tool for
+approximating nonlinear functions with polynomials --- a technique that underlies
+numerical methods, sensitivity analysis (the Greeks in options are Taylor
+coefficients), and the moment generating function approach to the Central Limit
+Theorem in probability theory.
+
+This module builds these tools to full professional depth. Every theorem is
+stated precisely, every technique is derived, and every concept is connected to
+financial applications that will appear repeatedly in later modules.
+
+% ===============================================================================
+% Section 3  —  Rewritten using the Institutional Preamble
+% ===============================================================================
+\clearpage
+\section{Topic Cluster 1: The Definite Integral and Riemann Sums}
+
+% --------------------------------------------------------------------------------
+% We use the differential operator \dd defined in the preamble (\,\mathrm{d})
+% --------------------------------------------------------------------------------
+
+\subsection{Area as a Limit --- The Motivating Problem}
+
+Consider a non-negative function \(f\) defined on \([a, b]\). We seek the exact
+area under the curve \(y = f(x)\) above the \(x\)-axis between \(x = a\) and
+\(x = b\).
+
+\medskip
+\noindent\textbf{Step 1: Partition \([a, b]\) into \(n\) subintervals.}
+Let \(P = \{x_0, x_1, \ldots, x_n\}\) where
+\(a = x_0 < x_1 < \cdots < x_n = b\).
+The width of the \(i\)-th subinterval is
+\(\Delta x_i = x_i - x_{i-1}\).
+
+\medskip
+\noindent\textbf{Step 2: Form a Riemann sum.}
+Choose a sample point \(x_i^* \in [x_{i-1}, x_i]\).
+\[
+S_n = \sum_{i=1}^{n} f(x_i^*) \, \Delta x_i .
+\]
+
+\begin{definitionbox}[Special Riemann Sums]
+	\begin{itemize}[nosep]
+		\item \textbf{Left Riemann Sum:}  \(x_i^* = x_{i-1}\)
+		\item \textbf{Right Riemann Sum:} \(x_i^* = x_i\)
+		\item \textbf{Midpoint Rule:}     \(x_i^* = \dfrac{x_{i-1}+x_i}{2}\)
+	\end{itemize}
+	For a \emph{uniform} partition: \(\displaystyle \Delta x_i = \frac{b-a}{n}\)
+	for all \(i\).
+\end{definitionbox}
+
+\medskip
+\noindent\textbf{Step 3: Take the limit.}
+If \(f\) is integrable on \([a, b]\), the limit exists and equals the definite
+integral:
+\begin{equation}
+	\int_a^b f(x) \dd x
+	= \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^*) \, \Delta x
+	\eqtag{01}
+\end{equation}
+
+% ---- Diagram: Riemann Sum Convergence ----
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0]
+		% Panel 1: n = 4
+		\begin{scope}[xshift=0cm]
+			\fill[NSFCblue!20] (0,0)--(0,{0.5+0})--(0.5,{0.5+0})--(0.5,0)--cycle;
+			\fill[NSFCblue!20] (0.5,0)--(0.5,{0.5+0.25})--(1,{0.5+0.25})--(1,0)--cycle;
+			\fill[orange!30] (1,0)--(1,{0.5+1})--(1.5,{0.5+1})--(1.5,0)--cycle;
+			\fill[orange!30] (1.5,0)--(1.5,{0.5+2.25})--(2,{0.5+2.25})--(2,0)--cycle;
+			\draw[thick, NSFCblue, domain=0:2, samples=80] plot (\x, {0.5*\x*\x+0.5});
+			\draw[->] (-0.1,0)--(2.3,0) node[right] {\(x\)};
+			\draw[->] (0,-0.1)--(0,3.2) node[above] {\(f(x)\)};
+			\foreach \x in {0,0.5,1,1.5,2}
+			\draw[gray!60] (\x,0)--(\x,{0.5*\x*\x+0.5});
+			\node[below] at (1,-0.25) {\small \(n=4\)};
+		\end{scope}
+		% Panel 2: n = 8
+		\begin{scope}[xshift=3.3cm]
+			\foreach \i in {0,1,...,7}{
+				\pgfmathsetmacro{\xa}{\i*0.25}
+				\pgfmathsetmacro{\xb}{(\i+1)*0.25}
+				\pgfmathsetmacro{\fy}{0.5*\xa*\xa+0.5}
+				\ifdim \xa pt < 1pt
+				\fill[NSFCblue!25] (\xa,0)--(\xa,\fy)--(\xb,\fy)--(\xb,0)--cycle;
+				\else
+				\fill[orange!35]  (\xa,0)--(\xa,\fy)--(\xb,\fy)--(\xb,0)--cycle;
+				\fi
+			}
+			\draw[thick, NSFCblue, domain=0:2, samples=80] plot (\x, {0.5*\x*\x+0.5});
+			\draw[->] (-0.1,0)--(2.3,0) node[right] {\(x\)};
+			\draw[->] (0,-0.1)--(0,3.2) node[above] {\(f(x)\)};
+			\node[below] at (1,-0.25) {\small \(n=8\)};
+		\end{scope}
+		% Panel 3: n = 20
+		\begin{scope}[xshift=6.6cm]
+			\foreach \i in {0,1,...,19}{
+				\pgfmathsetmacro{\xa}{\i*0.1}
+				\pgfmathsetmacro{\xb}{(\i+1)*0.1}
+				\pgfmathsetmacro{\fy}{0.5*\xa*\xa+0.5}
+				\ifdim \xa pt < 1pt
+				\fill[NSFCblue!30] (\xa,0)--(\xa,\fy)--(\xb,\fy)--(\xb,0)--cycle;
+				\else
+				\fill[orange!40]  (\xa,0)--(\xa,\fy)--(\xb,\fy)--(\xb,0)--cycle;
+				\fi
+			}
+			\fill[NSFCblue!12, domain=0:2, samples=80]
+			plot (\x, {0.5*\x*\x+0.5}) -- (2,0) -- (0,0) -- cycle;
+			\draw[thick, NSFCblue, domain=0:2, samples=80] plot (\x, {0.5*\x*\x+0.5});
+			\draw[->] (-0.1,0)--(2.3,0) node[right] {\(x\)};
+			\draw[->] (0,-0.1)--(0,3.2) node[above] {\(f(x)\)};
+			\node[below] at (1,-0.25) {\small \(n=20\)};
+		\end{scope}
+		% Legend
+		\begin{scope}[xshift=0cm, yshift=-1.1cm]
+			\fill[NSFCblue!25] (0,0) rectangle (0.4,0.25);
+			\node[right] at (0.45,0.12) {\tiny\sffamily Underestimate};
+			\fill[orange!35] (2.5,0) rectangle (2.9,0.25);
+			\node[right] at (2.95,0.12) {\tiny\sffamily Overestimate};
+		\end{scope}
+	\end{tikzpicture}
+	\caption[\textbf{A5-D01}: Riemann Sum Convergence]{%
+		\textbf{[A5-D01] Riemann Sum Convergence Visualization.}
+		Left Riemann sums for \(f(x) = \tfrac{1}{2}x^2 + \tfrac{1}{2}\) on \([0,2]\)
+		with \(n = 4\), \(n = 8\), and \(n = 20\) subintervals. Blue rectangles
+		underestimate (where \(f\) is increasing and \(x_i^* = x_{i-1}\)), orange
+		overestimate. As \(n \to \infty\), the approximation converges to
+		\(\int_0^2 f(x)\,\dd x\) regardless of sample-point choice.}
+	\label{fig:A5-D01}
+\end{figure}
+
+% ====================================================================
+\subsection{Formal Definition --- Riemann Integrability}
+% ====================================================================
+
+\begin{definitionbox}[Definition 3.1 --- Riemann Integrability]
+	A function \(f\) is \emph{Riemann integrable} on \([a,b]\) if the following
+	limit exists and is the same for every choice of partition and sample points:
+	\begin{equation}
+		\int_a^b f(x) \dd x
+		= \lim_{\|P\|\to 0} \sum_{i=1}^{n} f(x_i^*) \, \Delta x_i
+		\eqtag{02}
+	\end{equation}
+	where \(\|P\| = \max_i (\Delta x_i)\) is the \emph{mesh} of the partition.
+\end{definitionbox}
+
+\medskip
+\noindent\textbf{Sufficient conditions for integrability:}
+\begin{enumerate}[nosep]
+	\item[(i)] \(f\) is continuous on \([a, b]\) \(\Rightarrow\) \(f\) is Riemann integrable.
+	\item[(ii)] \(f\) is monotone on \([a, b]\) \(\Rightarrow\) \(f\) is Riemann integrable.
+	\item[(iii)] \(f\) is bounded with finitely many discontinuities \(\Rightarrow\) \(f\) is integrable.
+\end{enumerate}
+
+% ====================================================================
+\subsection{Properties of the Definite Integral}
+% ====================================================================
+
+Let \(f\) and \(g\) be integrable on \([a, b]\) and \(c\) be a constant.
+\begin{align}
+	\int_a^b c\,f(x)\dd x                &= c\int_a^b f(x)\dd x                                    \eqtag{03}\\[4pt]
+	\int_a^b [f(x) + g(x)]\dd x          &= \int_a^b f(x)\dd x + \int_a^b g(x)\dd x               \eqtag{04}\\[4pt]
+	\int_a^b f(x)\dd x                   &= \int_a^c f(x)\dd x + \int_c^b f(x)\dd x
+	\quad \text{for any } c\in(a,b)                        \eqtag{05}\\[4pt]
+	\int_a^a f(x)\dd x                   &= 0                                                     \eqtag{06}\\[4pt]
+	\int_a^b f(x)\dd x                   &= -\int_b^a f(x)\dd x                                   \eqtag{07}\\[4pt]
+	\text{If } f(x)\ge 0 \text{ on } [a,b], &\text{ then } \int_a^b f(x)\dd x \ge 0               \eqtag{08}\\[4pt]
+	\left|\int_a^b f(x)\dd x\right|      &\le \int_a^b |f(x)|\dd x                                \eqtag{09}
+\end{align}
+\newpage
+% ====================================================================
+\subsection{The Mean Value Theorem for Integrals}
+% ====================================================================
+
+\begin{theorembox}[Theorem 3.2 --- Mean Value Theorem for Integrals]
+	If \(f\) is continuous on \([a, b]\), then there exists \(c \in (a, b)\) such that
+	\begin{equation}
+		f(c) = \frac{1}{b-a} \int_a^b f(x) \dd x
+		\eqtag{10}
+	\end{equation}
+	This value \(f(c)\) is the \emph{average value} of \(f\) on \([a, b]\).
+\end{theorembox}
+
+\begin{financebox}[Financial Interpretation]
+	If \(f(t)\) represents an interest rate path, the average rate over \([0,T]\)
+	equals \(f(c)\) for some \(c \in (0,T)\). This is used in pricing floating-rate
+	instruments and swap valuation.
+\end{financebox}
+
+% ====================================================================
+\subsection{The Fundamental Theorem of Calculus}
+% ====================================================================
+
+\begin{theorembox}[Theorem 3.3 --- Fundamental Theorem of Calculus, Part 1]
+	If \(f\) is continuous on \([a, b]\) and \(F\) is defined by
+	\begin{equation}
+		F(x) = \int_a^x f(t) \dd t
+		\eqtag{11}
+	\end{equation}
+	then \(F\) is differentiable on \((a, b)\) and
+	\begin{equation}
+		\boxed{F'(x) = f(x)}
+		\eqtag{12}
+	\end{equation}
+\end{theorembox}
+
+In words: integration and differentiation are inverse operations. The function
+\(F\) defined by an accumulation integral has derivative \(f\).
+
+\begin{theorembox}[Theorem 3.4 --- Fundamental Theorem of Calculus, Part 2]
+	If \(f\) is continuous on \([a, b]\) and \(G\) is any antiderivative of \(f\)
+	(i.e., \(G' = f\)), then
+	\begin{equation}
+		\boxed{\int_a^b f(x)\dd x = G(b) - G(a) = \bigl[G(x)\bigr]_a^b}
+		\eqtag{13}
+	\end{equation}
+\end{theorembox}
+
+\begin{proof}[Proof sketch.]
+	Part 2 follows from Part 1 because any two antiderivatives of \(f\) differ by a
+	constant, so \(G(x) = F(x) + C\), and
+	\[
+	G(b) - G(a) = \bigl[F(b)+C\bigr] - \bigl[F(a)+C\bigr]
+	= F(b) - F(a) = F(b) - 0 = F(b).
+	\]
+\end{proof}
+
+% ---- Diagram: FTC Geometric Interpretation ----
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.95]
+		% Panel 1: FTC Part 1 -- F(x) as accumulation
+		\begin{scope}[xshift=0cm]
+			\fill[NSFCblue!15, domain=0.5:2.2, samples=60]
+			plot (\x, {0.4*\x*\x+0.3}) -- (2.2,0) -- (0.5,0) -- cycle;
+			\draw[thick, NSFCblue, domain=0:3, samples=80] plot (\x, {0.4*\x*\x+0.3});
+			\draw[->, thick] (-0.1,0)--(3.2,0) node[right] {\(x\)};
+			\draw[->, thick] (0,-0.1)--(0,3.2) node[above] {\(y\)};
+			\draw[dashed] (0.5,0)--(0.5,{0.4*0.5*0.5+0.3});
+			\draw[dashed, orange] (2.2,0)--(2.2,{0.4*2.2*2.2+0.3});
+			\node[below] at (0.5,0) {\small \(a\)};
+			\node[below, orange] at (2.2,0) {\small \(x\)};
+			\node[left] at (0,{0.4*2.2*2.2+0.3}) {\small\color{orange} \(f(x)\)};
+			\node at (1.35,0.6) {\small \(F(x)\)};
+			\draw[->, NSFCgold, very thick] (2.2,{0.4*2.2*2.2+0.3}) --
+			node[right] {\small \(F'(x)=f(x)\)} (2.2,{0.4*2.2*2.2+0.3+0.4});
+			\node at (1.5,-0.7) {\small\bfseries FTC Part 1};
+		\end{scope}
+		% Panel 2: FTC Part 2 -- G(b) - G(a)
+		\begin{scope}[xshift=5.5cm]
+			\fill[NSFCgold!25, domain=0.8:2.8, samples=60]
+			plot (\x, {0.4*\x*\x+0.3}) -- (2.8,0) -- (0.8,0) -- cycle;
+			\draw[thick, NSFCblue, domain=0:3, samples=80] plot (\x, {0.4*\x*\x+0.3});
+			\draw[->, thick] (-0.1,0)--(3.2,0) node[right] {\(x\)};
+			\draw[->, thick] (0,-0.1)--(0,3.2) node[above] {\(y\)};
+			\draw[dashed] (0.8,0)--(0.8,{0.4*0.8*0.8+0.3});
+			\draw[dashed] (2.8,0)--(2.8,{0.4*2.8*2.8+0.3});
+			\node[below] at (0.8,0) {\small \(a\)};
+			\node[below] at (2.8,0) {\small \(b\)};
+			\draw[<->, NSFCblue!70, thick] (3.1,0)--
+			node[right] {\footnotesize \(G(b)\)} (3.1,{0.4*2.8*2.8+0.3});
+			\draw[<->, orange!80!black, thick] (-0.4,0)--
+			node[left] {\footnotesize \(G(a)\)} (-0.4,{0.4*0.8*0.8+0.3});
+			\node at (1.8,0.7) {\footnotesize \(\displaystyle\int_a^b f(x)\dd x\)};
+			\node at (1.5,-0.7) {\small\bfseries FTC Part 2};
+		\end{scope}
+	\end{tikzpicture}
+	\caption[\textbf{A5-D02}: Fundamental Theorem of Calculus]{%
+		\textbf{[A5-D02] Fundamental Theorem of Calculus --- Geometric Interpretation.}
+		\emph{Left panel:} \(F(x)=\int_a^x f(t)\dd t\) grows as \(x\) increases;
+		its derivative is \(F'(x)=f(x)\) (the height of the integrand).
+		\emph{Right panel:} The definite integral equals \(G(b)-G(a)\) for any
+		antiderivative \(G\).}
+	\label{fig:A5-D02}
+\end{figure}
+\clearpage
+%===============================================================================
+\section{Topic Cluster 2: Techniques of Integration}
+%===============================================================================
+
+\subsection{Basic Antiderivative Table}
+
+The following standard antiderivatives must be memorized and derivable from
+first principles:
+
+\begin{align}
+	\int x^n \dd x                    &= \frac{x^{n+1}}{n+1} + C \qquad (n \neq -1)          \eqtag{14} \\
+	\int \frac{1}{x} \dd x            &= \ln|x| + C                                         \eqtag{15} \\
+	\int e^x \dd x                    &= e^x + C                                            \eqtag{16} \\
+	\int a^x \dd x                    &= \frac{a^x}{\ln a} + C \quad (a>0,\; a\neq 1)      \eqtag{17} \\
+	\int \sin(x) \dd x                &= -\cos(x) + C                                       \eqtag{18} \\
+	\int \cos(x) \dd x                &= \sin(x) + C                                        \eqtag{19} \\
+	\int \sec^2(x) \dd x              &= \tan(x) + C                                        \eqtag{20} \\
+	\int \frac{1}{1+x^2} \dd x        &= \arctan(x) + C                                     \eqtag{21} \\
+	\int \frac{1}{\sqrt{1-x^2}} \dd x &= \arcsin(x) + C                                     \eqtag{22}
+\end{align}
+
+\subsection{Integration by Substitution (\(u\)-Substitution)}
+
+\begin{theorembox}[Theorem 4.1 --- Integration by Substitution]
+	If \(u = g(x)\) is differentiable and \(f\) is continuous, then:
+	\begin{equation}
+		\int f(g(x))\,g'(x) \dd x = \int f(u) \dd u
+		\eqtag{23}
+	\end{equation}
+	For \emph{definite} integrals, transform limits: if \(u = g(x)\), change bounds
+	from \([a,b]\) in \(x\) to \([g(a), g(b)]\) in \(u\).
+\end{theorembox}
+
+\textbf{Derivation:} This is the chain rule in reverse.
+If \(H'(u) = f(u)\), then
+\(\frac{d}{dx}[H(g(x))] = H'(g(x))\cdot g'(x) = f(g(x))\cdot g'(x)\).
+
+\begin{examplebox}[Worked Example A5-WE01: \(u\)-Substitution]
+	\textbf{Evaluate} \(\displaystyle\int x\,e^{x^2}\dd x\).
+	
+	Let \(u = x^2\), \(du = 2x\,dx\), so \(x\,dx = du/2\).
+	\[
+	\int x\,e^{x^2}\dd x
+	= \int e^u \cdot \frac{du}{2}
+	= \frac{1}{2}e^u + C
+	= \frac{1}{2}e^{x^2} + C .
+	\]
+\end{examplebox}
+
+\begin{financebox}[Financial Application]
+	Computing \(\int_0^T r(t)\dd t\) where \(r(t)\) is a time-varying interest rate,
+	transformed via substitution to evaluate the continuously compounded growth
+	factor \(\exp\!\bigl(\int_0^T r(t)\dd t\bigr)\).
+\end{financebox}
+
+\subsection{Integration by Parts}
+
+\begin{theorembox}[Theorem 4.2 --- Integration by Parts]
+	Derived from the product rule: \(d(uv) = u\,dv + v\,du\), so
+	\(u\,dv = d(uv) - v\,du\). Integrating both sides:
+	\begin{equation}
+		\int u\,dv = uv - \int v\,du
+		\eqtag{24}
+	\end{equation}
+\end{theorembox}
+
+\begin{definitionbox}[LIATE Rule for Choosing \(u\)]
+	Choose \(u\) as the function appearing \emph{first} in this priority list:
+	\[
+	\underbrace{\text{L}}_{\text{Logarithmic}}
+	\quad
+	\underbrace{\text{I}}_{\text{Inverse trig}}
+	\quad
+	\underbrace{\text{A}}_{\text{Algebraic (poly)}}
+	\quad
+	\underbrace{\text{T}}_{\text{Trigonometric}}
+	\quad
+	\underbrace{\text{E}}_{\text{Exponential}}
+	\]
+\end{definitionbox}
+
+\begin{examplebox}[Worked Example A5-WE02: Integration by Parts]
+	\textbf{Evaluate} \(\displaystyle\int x\,e^x\dd x\).
+	
+	Let \(u = x\), \(dv = e^x\dd x\).  Then \(du = dx\), \(v = e^x\).
+	\[
+	\int x\,e^x\dd x = x\,e^x - \int e^x\dd x
+	= x\,e^x - e^x + C
+	= e^x(x-1)+C .
+	\]
+\end{examplebox}
+
+\begin{examplebox}[Worked Example A5-WE03: Tabular Integration]
+	\textbf{Evaluate} \(\displaystyle\int x^3\,e^x\dd x\) using the tabular method.
+	
+	\[
+	\begin{array}{c|c|c}
+		\text{Sign} & D\text{ (differentiate)} & I\text{ (integrate)} \\ \hline
+		+ & x^3    & e^x \\
+		- & 3x^2   & e^x \\
+		+ & 6x     & e^x \\
+		- & 6      & e^x \\
+		+ & 0      & e^x
+	\end{array}
+	\]
+	\[
+	\int x^3 e^x\dd x = e^x\bigl(x^3 - 3x^2 + 6x - 6\bigr) + C .
+	\]
+\end{examplebox}
+
+The \emph{reduction formula} for \(\sin^n x\) (derived by integration by parts):
+\begin{equation}
+	\int \sin^n(x) \dd x
+	= -\frac{1}{n}\sin^{n-1}(x)\cos(x)
+	+ \frac{n-1}{n}\int \sin^{n-2}(x) \dd x
+	\eqtag{25}
+\end{equation}
+\newpage
+\subsection{Trigonometric Integrals}
+
+\textbf{Case 1:} \(\displaystyle\int \sin^m(x)\cos^n(x) \dd x\)
+\begin{itemize}[nosep]
+	\item If \(m\) is \emph{odd}: save one \(\sin(x)\), substitute \(u=\cos(x)\).
+	\item If \(n\) is \emph{odd}: save one \(\cos(x)\), substitute \(u=\sin(x)\).
+	\item If both \emph{even}: use half-angle identities
+	\(\sin^2 x = \tfrac{1-\cos(2x)}{2}\) and
+	\(\cos^2 x = \tfrac{1+\cos(2x)}{2}\).
+\end{itemize}
+
+\begin{examplebox}[Worked Example A5-WE04: Trigonometric Integral]
+	\textbf{Evaluate} \(\displaystyle\int \sin^2(x) \dd x\).
+	\[
+	\int \sin^2(x) \dd x
+	= \int \frac{1 - \cos(2x)}{2} \dd x
+	= \frac{x}{2} - \frac{\sin(2x)}{4} + C .
+	\]
+\end{examplebox}
+
+\textbf{Case 2:} \(\displaystyle\int \tan^m(x)\sec^n(x) \dd x\)
+\begin{itemize}[nosep]
+	\item If \(n\) is \emph{even}: save \(\sec^2(x)\), substitute \(u=\tan(x)\).
+	\item If \(m\) is \emph{odd}: save \(\sec(x)\tan(x)\), substitute \(u=\sec(x)\).
+\end{itemize}
+
+\subsection{Trigonometric Substitution}
+
+For integrands involving radical expressions of quadratic form:
+
+\begin{align}
+	\sqrt{a^2-x^2}\colon &\quad x = a\sin\theta,\;\; \dd x = a\cos\theta\,\dd\theta  \eqtag{26} \\
+	\sqrt{a^2+x^2}\colon &\quad x = a\tan\theta,\;\; \dd x = a\sec^2\theta\,\dd\theta \eqtag{27} \\
+	\sqrt{x^2-a^2}\colon &\quad x = a\sec\theta,\;\; \dd x = a\sec\theta\tan\theta\,\dd\theta \eqtag{28}
+\end{align}
+
+\begin{examplebox}[Worked Example A5-WE05: Trigonometric Substitution]
+	\textbf{Evaluate} \(\displaystyle\int \sqrt{4-x^2} \dd x\).
+	
+	Let \(x = 2\sin\theta\), \(\dd x = 2\cos\theta\,\dd\theta\). Then
+	\(\sqrt{4-x^2} = 2\cos\theta\).
+	\begin{align*}
+		\int\sqrt{4-x^2}\dd x
+		&= \int 2\cos\theta \cdot 2\cos\theta\,\dd\theta
+		= 4\int\cos^2\theta\,\dd\theta \\
+		&= 4\left[\frac{\theta}{2}+\frac{\sin 2\theta}{4}\right] + C
+		= 2\theta + 2\sin\theta\cos\theta + C .
+	\end{align*}
+	Back-substituting (\(\theta = \arcsin(x/2)\),
+	\(\cos\theta = \frac{\sqrt{4-x^2}}{2}\)):
+	\[
+	\int\sqrt{4-x^2}\dd x
+	= 2\arcsin\!\left(\frac{x}{2}\right) + \frac{x}{2}\sqrt{4-x^2} + C .
+	\]
+\end{examplebox}
+
+\begin{financebox}[Financial Application: Black--Scholes Integral Setup]
+	Integrals of the form \(\int\sqrt{a^2-x^2}\dd x\) arise when computing the
+	Black--Scholes formula via integration of the log-normal density function over
+	a half-infinite interval. The completion of the square in the Gaussian exponent
+	reduces to a form solved by trigonometric or Gaussian substitution.
+\end{financebox}
+
+\subsection{Partial Fraction Decomposition}
+
+For rational functions \(P(x)/Q(x)\) where \(\deg(P) < \deg(Q)\):
+
+\noindent\textbf{Step 1:} Factor \(Q(x)\) completely over \(\mathbb{R}\).
+
+\medskip
+\noindent\textbf{Step 2:} Decompose into partial fractions per factor type:
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{ll}
+		\toprule
+		\textbf{Factor Type} & \textbf{Partial Fraction Form} \\
+		\midrule
+		Linear \((ax+b)\) & \(\dfrac{A}{ax+b}\) \\[4pt]
+		Repeated linear \((ax+b)^n\) & \(\dfrac{A_1}{ax+b} + \cdots + \dfrac{A_n}{(ax+b)^n}\) \\[4pt]
+		Irreducible quadratic \((ax^2+bx+c)\) & \(\dfrac{Ax+B}{ax^2+bx+c}\) \\[4pt]
+		Repeated quadratic \((ax^2+bx+c)^n\) &
+		\(\dfrac{A_1 x+B_1}{ax^2+bx+c} + \cdots + \dfrac{A_n x+B_n}{(ax^2+bx+c)^n}\) \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{examplebox}[Worked Example A5-WE06: Partial Fractions]
+	\textbf{Evaluate} \(\displaystyle\int \frac{1}{x(x+1)}\dd x\).
+	
+	Partial fractions: \(\dfrac{1}{x(x+1)} = \dfrac{A}{x} + \dfrac{B}{x+1}\).
+	
+	Multiply through: \(1 = A(x+1) + Bx\).
+	\begin{itemize}[nosep]
+		\item Set \(x=0\): \(1 = A\). \quad Set \(x=-1\): \(1=-B\), so \(B=-1\).
+	\end{itemize}
+	\[
+	\int\frac{1}{x(x+1)}\dd x
+	= \int\!\left[\frac{1}{x}-\frac{1}{x+1}\right]\dd x
+	= \ln|x| - \ln|x+1| + C
+	= \ln\!\left|\frac{x}{x+1}\right| + C .
+	\]
+\end{examplebox}
+
+\begin{financebox}[Financial Application]
+	The continuous-time bond pricing equation involves integrals of rational
+	functions of the yield, and partial fraction decomposition is used to invert
+	Laplace transforms in interest rate modeling.
+\end{financebox}
+
+% ---- Diagram: Integration Techniques Decision Tree ----
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.6cm and 2.2cm,
+		box/.style={draw=NSFCblue, fill=NSFCblue!20, rounded corners=5pt,
+			text width=3cm, align=center, font=\small\sffamily, minimum height=1cm},
+		techbox/.style={draw, fill, rounded corners=4pt,
+			text width=3cm, align=center, font=\small\sffamily, minimum height=0.9cm},
+		arrow/.style={-{Stealth[length=6pt]}, thick, NSFCblue}
+		]
+		\node[box, minimum width=5cm, text width=5cm] (root)
+		{\textbf{Form of the integrand?}};
+		
+		\node[techbox, fill=blue!20, draw=blue!70, below left=1.2cm and 3.5cm of root]
+		(sub) {\(f(g(x))\cdot g'(x)\)\\\textbf{\(u\)-Substitution}};
+		\node[techbox, fill=green!20, draw=green!70, below left=1.2cm and 0.8cm of root]
+		(parts) {Product of functions\\\textbf{By Parts (LIATE)}};
+		\node[techbox, fill=orange!20, draw=orange!70, below right=1.2cm and 0.8cm of root]
+		(pf) {\(\dfrac{P(x)}{Q(x)}\) rational\\\textbf{Partial Fractions}};
+		\node[techbox, fill=purple!20, draw=purple!70, below right=1.2cm and 3.5cm of root]
+		(trig) {\(\sqrt{a^2\pm x^2}\)\\\textbf{Trig. Substitution}};
+		\node[techbox, fill=red!15, draw=red!60, below=3.2cm of root]
+		(trig2) {\(\sin^m x\cos^n x\)\\\textbf{Trig. Integrals}};
+		
+		\draw[arrow] (root) -- (sub);
+		\draw[arrow] (root) -- (parts);
+		\draw[arrow] (root) -- (pf);
+		\draw[arrow] (root) -- (trig);
+		\draw[arrow] (root) -- (trig2);
+	\end{tikzpicture}
+	\caption[\textbf{A5-D03}: Integration Techniques Decision Tree]{%
+		\textbf{[A5-D03] Integration Techniques Decision Tree.}
+		A systematic algorithm for selecting the appropriate integration technique.
+		Each branch corresponds to a recognizable integrand structure; examples are
+		given in Worked Examples A5-WE01 through A5-WE06.}
+	\label{fig:A5-D03}
+\end{figure}
+\clearpage
+%===============================================================================
+\section{Topic Cluster 3: Improper Integrals and Convergence}
+%===============================================================================
+%===============================================================================
+% section 5
+%===============================================================================
+
+\subsection{Type I Improper Integrals --- Infinite Limits}
+
+\begin{align}
+	\int_a^{\infty} f(x) \dd x
+	&= \lim_{t\to\infty} \int_a^t f(x) \dd x
+	\eqtag{29} \\[6pt]
+	\int_{-\infty}^b f(x) \dd x
+	&= \lim_{t\to-\infty} \int_t^b f(x) \dd x
+	\eqtag{30} \\[6pt]
+	\int_{-\infty}^{\infty} f(x) \dd x
+	&= \int_{-\infty}^0 f(x) \dd x + \int_0^{\infty} f(x) \dd x
+	\quad\text{(both parts must converge independently)}
+	\eqtag{31}
+\end{align}
+
+If the limit exists and is finite, the integral \textbf{converges}.
+If the limit is infinite or does not exist, the integral \textbf{diverges}.
+
+\begin{examplebox}[Worked Example A5-WE07: The \(p\)-Integral]
+	\textbf{Evaluate} \(\displaystyle\int_1^{\infty}\frac{1}{x^p}\dd x\).
+	
+	\textit{Case \(p \neq 1\):}
+	\[
+	\lim_{t\to\infty}\int_1^t x^{-p}\dd x
+	= \lim_{t\to\infty}\left[\frac{x^{1-p}}{1-p}\right]_1^t
+	= \lim_{t\to\infty}\frac{t^{1-p}-1}{1-p}.
+	\]
+	If \(p>1\): \(t^{1-p}\to 0\), so \(\int_1^\infty x^{-p}\dd x = \dfrac{1}{p-1}\) \textbf{[CONVERGES]}.
+	
+	If \(p<1\): \(t^{1-p}\to\infty\) \textbf{[DIVERGES]}.
+	
+	\textit{Case \(p=1\):} \(\displaystyle\lim_{t\to\infty}[\ln t] = \infty\) \textbf{[DIVERGES]}.
+	
+	\begin{equation}
+		\int_1^{\infty}\frac{1}{x^p}\dd x
+		= \begin{cases}
+			\dfrac{1}{p-1} & \text{if } p > 1,\\[4pt]
+			\text{diverges} & \text{if } p \le 1.
+		\end{cases}
+		\eqtag{32}
+	\end{equation}
+\end{examplebox}
+
+\begin{keybox}[Key Result]
+	\centering\small The \(p\)-integral \eqref{eq:A5-E32} is the foundation of the
+	\textbf{Integral Test} for series convergence in Section~\ref{sec:series}.
+\end{keybox}
+
+\subsection{Type II Improper Integrals --- Interior Discontinuities}
+
+If \(f\) has a discontinuity at \(x = c\) in \((a, b)\):
+
+\begin{equation}
+	\int_a^b f(x) \dd x
+	= \lim_{t\to c^-}\int_a^t f(x) \dd x
+	+ \lim_{s\to c^+}\int_s^b f(x) \dd x
+	\eqtag{33}
+\end{equation}
+
+Both limits must exist and be finite for convergence.
+
+\subsection{Comparison Test for Improper Integrals}
+
+Let \(0 \le f(x) \le g(x)\) for \(x \ge a\).
+\begin{itemize}[nosep]
+	\item If \(\int_a^\infty g(x)\dd x\) converges, then \(\int_a^\infty f(x)\dd x\) converges.
+	\item If \(\int_a^\infty f(x)\dd x\) diverges, then \(\int_a^\infty g(x)\dd x\) diverges.
+\end{itemize}
+
+\begin{financebox}[Financial Application: Normal Distribution Tails]
+	The normal distribution tail probability integral
+	\(\int_x^\infty \frac{1}{\sqrt{2\pi}}e^{-t^2/2}\dd t\) converges for all \(x\),
+	as shown by comparison with \(e^{-t/2}\) for large \(t\). This integral,
+	the complementary CDF of the standard normal, is denoted \(N(-d)\) in the
+	Black-Scholes formula and is computed via numerical integration in practice.
+\end{financebox}
+
+\subsection{The Gaussian Integral}
+
+The most important improper integral in probability theory:
+
+\begin{equation}
+	\boxed{\int_{-\infty}^{\infty} e^{-x^2}\dd x = \sqrt{\pi}}
+	\eqtag{34}
+\end{equation}
+
+\begin{proof}[Proof (polar coordinate method).]
+	Let \(I = \int_{-\infty}^{\infty} e^{-x^2}\dd x\). Then:
+	\begin{align*}
+		I^2 &= \left(\int_{-\infty}^\infty e^{-x^2}\dd x\right)
+		\left(\int_{-\infty}^\infty e^{-y^2}\dd y\right)
+		= \iint_{\mathbb{R}^2} e^{-(x^2+y^2)}\dd A .
+	\end{align*}
+	Convert to polar coordinates (\(x = r\cos\theta\), \(y = r\sin\theta\),
+	\(\dd A = r\dd r\dd\theta\)):
+	\begin{align*}
+		I^2 &= \int_0^{2\pi}\int_0^\infty e^{-r^2}\,r\dd r\dd\theta
+		= 2\pi\int_0^\infty r\,e^{-r^2}\dd r .
+	\end{align*}
+	Let \(u = r^2\), \(du = 2r\dd r\):
+	\[
+	I^2 = 2\pi\cdot\frac{1}{2}\int_0^\infty e^{-u}\dd u
+	= 2\pi\cdot\frac{1}{2}\cdot 1 = \pi .
+	\]
+	Therefore \(I = \sqrt{\pi}\).\hfill\(\square\)
+\end{proof}
+
+\begin{equation}
+	\int_{-\infty}^{\infty} e^{-x^2/2}\dd x = \sqrt{2\pi}
+	\eqtag{35}
+\end{equation}
+
+This is precisely the normalization constant of the standard normal distribution.
+
+% ---- Diagram: Improper Integral Convergence/Divergence ----
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.1]
+		% Four sub-panels
+		% (i) 1/x^2 converges
+		\begin{scope}[xshift=0cm, yshift=0cm]
+			\begin{axis}[
+				width=4.5cm, height=3.5cm,
+				xmin=0.8, xmax=5, ymin=0, ymax=1.6,
+				title={\small(i) \(1/x^2\): \textcolor{ForestGreen}{\textbf{Converges}}},
+				xtick={1,2,3,4,5}, ytick={0.5,1,1.5},
+				tick label style={font=\tiny},
+				axis lines=left,
+				xlabel={\tiny \(x\)}, ylabel={\tiny \(y\)},
+				]
+				\addplot[domain=1:5, samples=80, thick, NSFCblue, fill=NSFCblue, fill opacity=0.15]
+				{1/x^2} \closedcycle;
+				\addplot[domain=1:5, samples=80, thick, NSFCblue] {1/x^2};
+				\node[font=\tiny] at (axis cs:3,0.8) {Area\(=1\)};
+			\end{axis}
+		\end{scope}
+		% (ii) 1/x diverges
+		\begin{scope}[xshift=4.8cm, yshift=0cm]
+			\begin{axis}[
+				width=4.5cm, height=3.5cm,
+				xmin=0.8, xmax=5, ymin=0, ymax=1.6,
+				title={\small(ii) \(1/x\): \textcolor{red}{\textbf{Diverges}}},
+				xtick={1,2,3,4,5}, ytick={0.5,1,1.5},
+				tick label style={font=\tiny},
+				axis lines=left,
+				xlabel={\tiny \(x\)}, ylabel={\tiny \(y\)},
+				]
+				\addplot[domain=1:5, samples=80, thick, red!70, fill=red!70, fill opacity=0.12]
+				{1/x} \closedcycle;
+				\addplot[domain=1:5, samples=80, thick, red!70] {1/x};
+				\node[font=\tiny] at (axis cs:3,0.8) {Area\(\to\infty\)};
+			\end{axis}
+		\end{scope}
+		% (iii) 1/sqrt(x) type II converges
+		\begin{scope}[xshift=0cm, yshift=-4.2cm]
+			\begin{axis}[
+				width=4.5cm, height=3.5cm,
+				xmin=0, xmax=1.1, ymin=0, ymax=4,
+				title={\small(iii) \(1/\sqrt{x}\), Type II: \textcolor{ForestGreen}{\textbf{Conv.}}},
+				xtick={0,0.5,1}, ytick={1,2,3},
+				tick label style={font=\tiny},
+				axis lines=left,
+				xlabel={\tiny \(x\)}, ylabel={\tiny \(y\)},
+				]
+				\addplot[domain=0.01:1, samples=80, thick, NSFCblue, fill=NSFCblue, fill opacity=0.15]
+				{1/sqrt(x)} \closedcycle;
+				\addplot[domain=0.01:1, samples=80, thick, NSFCblue] {1/sqrt(x)};
+				\node[font=\tiny] at (axis cs:0.6,2) {Area\(=2\)};
+			\end{axis}
+		\end{scope}
+		% (iv) 1/x type II diverges
+		\begin{scope}[xshift=4.8cm, yshift=-4.2cm]
+			\begin{axis}[
+				width=4.5cm, height=3.5cm,
+				xmin=0, xmax=1.1, ymin=0, ymax=5,
+				title={\small(iv) \(1/x\), Type II: \textcolor{red}{\textbf{Div.}}},
+				xtick={0,0.5,1}, ytick={1,2,3,4},
+				tick label style={font=\tiny},
+				axis lines=left,
+				xlabel={\tiny \(x\)}, ylabel={\tiny \(y\)},
+				]
+				\addplot[domain=0.05:1, samples=80, thick, red!70, fill=red!70, fill opacity=0.12]
+				{1/x} \closedcycle;
+				\addplot[domain=0.05:1, samples=80, thick, red!70] {1/x};
+				\node[font=\tiny] at (axis cs:0.65,2.5) {Area\(\to\infty\)};
+			\end{axis}
+		\end{scope}
+	\end{tikzpicture}
+	\caption[\textbf{A5-D04}: Improper Integral Convergence/Divergence]{%
+		\textbf{[A5-D04] Improper Integral Convergence/Divergence Comparison.}
+		Four canonical cases: (i)~\(\int_1^\infty x^{-2}\dd x=1\) (converges),
+		(ii)~\(\int_1^\infty x^{-1}\dd x\) (diverges), (iii)~\(\int_0^1 x^{-1/2}\dd x=2\)
+		(Type II, converges), (iv)~\(\int_0^1 x^{-1}\dd x\) (Type II, diverges).}
+	\label{fig:A5-D04}
+\end{figure}
+
+% ---- Diagram: Gaussian Integral Proof via Polar Coordinates ----
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.95]
+		% Cartesian plane with circles
+		\draw[->, thick] (-3,0)--(3,0) node[right] {\(x\)};
+		\draw[->, thick] (0,-3)--(0,3) node[above] {\(y\)};
+		% Concentric circles
+		\foreach \r in {0.8,1.4,2.0,2.6}
+		\draw[gray!40, dashed, thick] (0,0) circle (\r);
+		% Polar coordinate annotation
+		\draw[->, NSFCgold, very thick] (0,0)--node[above, sloped]{\small \(r\)} (1.2,0.9);
+		\node[right, NSFCgold] at (1.2,0.9) {\((r,\theta)\)};
+		\draw[NSFCgold!60, dashed] (0.9,0) arc(0:37:0.9);
+		\node[right] at (0.75,0.3) {\small \(\theta\)};
+		% Derivation steps
+		\node[text width=6.5cm, align=left, font=\small] at (7.2,0)
+		{
+			\(I = \displaystyle\int_{-\infty}^\infty e^{-x^2}\dd x\)\\[6pt]
+			\(I^2 = \displaystyle\iint_{\mathbb{R}^2} e^{-(x^2+y^2)}\dd A\)\\[6pt]
+			\(= \displaystyle\int_0^{2\pi}\!\int_0^\infty e^{-r^2}r\dd r\dd\theta\)\\[6pt]
+			\(= 2\pi \cdot \dfrac{1}{2} \cdot 1 = \pi\)\\[6pt]
+			\(\therefore\; I = \sqrt{\pi}\)
+		};
+		% Standard normal curve below
+		\begin{scope}[yshift=-4.5cm, xshift=0cm]
+			\begin{axis}[
+				width=6.5cm, height=3cm,
+				xmin=-4, xmax=4, ymin=0, ymax=0.45,
+				axis lines=left,
+				xlabel={\small \(z\)}, ylabel={\small \(\phi(z)\)},
+				title={\small Standard Normal: normalization \(=\!\sqrt{2\pi}\)},
+				tick label style={font=\tiny},
+				xtick={-3,-2,-1,0,1,2,3},
+				]
+				\addplot[domain=-4:4, samples=100, thick, NSFCblue,
+				fill=NSFCblue, fill opacity=0.15]
+				{exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
+				\addplot[domain=-4:4, samples=100, thick, NSFCblue]
+				{exp(-x^2/2)/sqrt(2*pi)};
+			\end{axis}
+		\end{scope}
+	\end{tikzpicture}
+	\caption[\textbf{A5-D05}: Gaussian Integral Proof via Polar Coordinates]{%
+		\textbf{[A5-D05] Gaussian Integral Proof via Polar Coordinates.}
+		\emph{Left:} The double integral \(I^2\) is evaluated by converting to
+		polar coordinates. Concentric circles represent constant values of
+		\(e^{-r^2}\). \emph{Right:} Derivation steps showing \(I^2=\pi\), hence
+		\(I=\sqrt{\pi}\). \emph{Bottom:} The standard normal density \(\phi(z)\),
+		whose total integral \(\int_{-\infty}^\infty\phi(z)\dd z=1\) follows
+		from equation~\eqref{eq:A5-E35}.}
+	\label{fig:A5-D05}
+\end{figure} 
+\clearpage
+%===============================================================================
+% section 6
+%===============================================================================
+% ===============================================================================
+\section{Topic Cluster 4: Applications of Integration}
+% ===============================================================================
+
+\subsection{Area Between Two Curves}
+
+For $f(x) \ge g(x)$ on $[a, b]$:
+
+\begin{equation}
+	A = \int_a^b \bigl[f(x) - g(x)\bigr] \dd x
+	\eqtag{36}
+\end{equation}
+
+For regions best described with $x$ as a function of $y$:
+
+\begin{equation}
+	A = \int_c^d \bigl[f(y) - g(y)\bigr] \dd y
+	\quad\text{where } f(y)\ge g(y) \text{ on } [c,d]
+	\eqtag{37}
+\end{equation}
+
+\subsection{Volume of Solids of Revolution}
+
+\textbf{Disk Method} (rotating $y = f(x) \ge 0$ about the $x$-axis):
+\begin{equation}
+	V = \pi\int_a^b \bigl[f(x)\bigr]^2 \dd x
+	\eqtag{38}
+\end{equation}
+
+\textbf{Washer Method} (region between $f(x) \ge g(x) \ge 0$, rotated about $x$-axis):
+\begin{equation}
+	V = \pi\int_a^b \left\{\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\right\} \dd x
+	\eqtag{39}
+\end{equation}
+
+\textbf{Shell Method} (rotating region about the $y$-axis):
+\begin{equation}
+	V = 2\pi\int_a^b x\,f(x) \dd x
+	\quad (f(x)\ge 0 \text{ on } [a,b])
+	\eqtag{40}
+\end{equation}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.95]
+		% Panel A: Area between curves
+		\begin{scope}[xshift=0cm]
+			\fill[NSFCblue!15, domain=0:3, samples=60]
+			plot (\x, {0.6*\x+0.3}) -- (3,0.3) -- (3,{0.3*3*3*0.15+0.3}) --
+			plot[domain=3:0] (\x, {0.3*\x*\x*0.2+0.5})
+			-- (0,{0.6*0+0.3}) -- cycle;
+			\draw[thick, NSFCblue, domain=0:3, samples=60] plot (\x, {0.6*\x+0.3})
+			node[right] {\small $f(x)$};
+			\draw[thick, orange!80!black, domain=0:3, samples=60]
+			plot (\x, {0.3*\x*\x*0.2+0.5}) node[right] {\small $g(x)$};
+			\draw[->, thick] (-0.1,0)--(3.5,0) node[right] {\small $x$};
+			\draw[->, thick] (0,-0.1)--(0,2.5) node[above] {\small $y$};
+			\draw[dashed] (0.5,0)--(0.5,{0.6*0.5+0.3});
+			\draw[dashed] (2.8,0)--(2.8,{0.6*2.8+0.3});
+			\node[below] at (0.5,0) {\small $a$};
+			\node[below] at (2.8,0) {\small $b$};
+			\draw[|<->|, NSFCgold] (1.5,{0.3*1.5*1.5*0.2+0.5})--(1.5,{0.6*1.5+0.3})
+			node[midway, right] {\tiny $f-g$};
+			\node at (1.5,-0.55) {\small\bfseries Panel A: Area};
+		\end{scope}
+		% Panel B: Volume (disk)
+		\begin{scope}[xshift=5.5cm]
+			\draw[thick, NSFCblue, domain=0:2.8, samples=60]
+			plot (\x, {0.5*\x+0.4}) node[right] {\small $f(x)$};
+			\draw[->, thick] (-0.1,0)--(3.3,0) node[right] {\small $x$};
+			\draw[->, thick] (0,-0.1)--(0,2.3) node[above] {\small $y$};
+			% Draw ellipses to suggest revolution
+			\draw[orange!70, thick] (1.5,0) ellipse (0.12cm and 1.15cm);
+			\draw[dashed, gray] (1.5,0)--(1.5,{0.5*1.5+0.4});
+			\draw[<->, NSFCgold] (1.65,0)--(1.65,{0.5*1.5+0.4})
+			node[midway, right] {\tiny $f(x)$};
+			\fill[NSFCblue!15] (1.35,0) rectangle (1.65,{0.5*1.5+0.4});
+			\node at (1.5,-0.55) {\small\bfseries Panel B: Disk};
+		\end{scope}
+	\end{tikzpicture}
+	\caption[\textbf{A5-D06}: Area Between Curves and Volume of Revolution]{%
+		\textbf{[A5-D06] Area Between Curves and Volume of Revolution.}
+		\emph{Panel A:} The area between $f(x)$ (blue, upper) and $g(x)$
+		(orange, lower) on $[a,b]$ is $\int_a^b[f(x)-g(x)]\dd x$.
+		\emph{Panel B:} Rotating $y=f(x)$ about the $x$-axis generates a solid of
+		revolution; each disk has radius $f(x)$ and thickness $\dd x$, giving
+		$V = \pi\int_a^b[f(x)]^2\dd x$.}
+	\label{fig:A5-D06}
+\end{figure}
+
+\subsection{Arc Length}
+
+For a smooth curve $y = f(x)$ on $[a, b]$:
+\begin{equation}
+	L = \int_a^b \sqrt{1 + \bigl[f'(x)\bigr]^2} \dd x
+	\eqtag{41}
+\end{equation}
+
+For parametric curves $x=x(t)$, $y=y(t)$ on $[\alpha,\beta]$:
+\begin{equation}
+	L = \int_\alpha^\beta \sqrt{\bigl[x'(t)\bigr]^2 + \bigl[y'(t)\bigr]^2} \dd t
+	\eqtag{42}
+\end{equation}
+
+\subsection{Average Value and Mean Value Applications}
+
+\begin{equation}
+	f_{\mathrm{avg}} = \frac{1}{b-a}\int_a^b f(x) \dd x
+	\eqtag{43}
+\end{equation}
+
+\begin{financebox}[Financial Application: Time-Averaged Return]
+	If a portfolio earns return $r(t)$ at time $t$ continuously, the annualized
+	return over $[0,T]$ is $\tfrac{1}{T}\int_0^T r(t) \dd t$.
+\end{financebox}
+
+\subsection{Probability Density Functions --- Preview Connection}
+
+If $f(x)$ is a probability density function (PDF) of a continuous random variable $X$:
+
+\begin{align}
+	P(a \le X \le b) &= \int_a^b f(x) \dd x
+	\eqtag{44}\\[6pt]
+	\E[X] &= \int_{-\infty}^{\infty} x\,f(x) \dd x
+	\eqtag{45}\\[6pt]
+	\E[g(X)] &= \int_{-\infty}^{\infty} g(x)\,f(x) \dd x
+	\eqtag{46}
+\end{align}
+
+\begin{financebox}[Black-Scholes Formula --- Direct Derivation Preview]
+	The price of a European call option with strike $K$ and maturity $T$ on a stock
+	following GBM with current price $S_0$, drift $\mu$, volatility $\sigma$, and
+	risk-free rate $r$ is:
+	\begin{align*}
+		C &= e^{-rT}\int_{-\infty}^{\infty}
+		\max\!\left(S_0\,e^{(r-\sigma^2/2)T + \sigma\sqrt{T}\,z} - K,\;0\right)
+		\cdot\frac{1}{\sqrt{2\pi}}\,e^{-z^2/2} \dd z.
+	\end{align*}
+	Evaluating this integral --- by completing the square in the exponent and
+	recognizing the standard normal CDF --- produces the Black-Scholes formula.
+	The full derivation is carried out in Problem A5-T3-P03 and Modules A-13, C-5.
+\end{financebox}
+% ==================================================================================================
+\clearpage
+% ==================================================================================================
+%===============================================================================
+\section{Topic Cluster 5: Ordinary Differential Equations}
+%===============================================================================

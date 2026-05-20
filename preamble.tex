@@ -1,0 +1,1067 @@
+% ============================================================================
+%  PREAMBLE — Institutional Quantitative Finance Training Blueprint
+%  NSFC Global Research Center IN
+%  Version 6.0 | April 2026
+%  Covers all 51 modules across Tracks A–E
+%  Optimised for screen reading on laptop / PC monitors (oneside layout)
+% ============================================================================
+%
+%  ┌─────────────────────────────────────────────────────────────────────┐
+%  │  HOW TO USE THIS FILE IN YOUR ROOT .TEX                            │
+%  │                                                                     │
+%  │  1. Place this file in the same directory as your root .tex file.  │
+%  │                                                                     │
+%  │  2. Your root .tex file should begin with:                         │
+%  │                                                                     │
+%  │       \documentclass[11pt,a4paper,oneside]{book}                   │
+%  │       \input{PREAMBLE_Institutional_Quantitative_Finance_Blueprint} │
+%  │                                                                     │
+%  │  3. After \input{}, set per-module identity macros:                │
+%  │                                                                     │
+%  │       \renewcommand{\NSFCmodule}  {A-1}                            │
+%  │       \renewcommand{\NSFCtrack}   {Track A — Mathematics}          │
+%  │       \renewcommand{\NSFCmodname} {Arithmetic and Pre-Algebra}     │
+%  │       \renewcommand{\NSFCphase}   {Phase 1 of 15}                  │
+%  │       \renewcommand{\NSFCversion} {5.8.60}                         │
+%  │       \renewcommand{\NSFCeqpfx}   {A1}   % used by \eqtag{}       │
+%  │                                                                     │
+%  │  4. Add your bibliography resource:                                 │
+%  │       \addbibresource{nsfc-a1.bib}                                 │
+%  │                                                                     │
+%  │  5. Then open \begin{document} and proceed.                         │
+	%  │                                                                     │
+	%  │  NOTE: Do NOT place \documentclass{} inside this file.             │
+	%  └─────────────────────────────────────────────────────────────────────┘
+	%
+	% ============================================================================
+	\documentclass[11pt, a4paper, twoside]{book}   % changed to twoside (fix fancyhdr warnings)
+	
+	% ============================================================================
+	%  §1  ENCODING AND FONTS
+	% ============================================================================
+	\usepackage[T1]{fontenc}
+	\usepackage[utf8]{inputenc}
+	\usepackage{lmodern}
+	\usepackage{microtype}          % subliminal typography refinement
+	
+	% Body: Palatino (humanist serif — excellent screen legibility at 11 pt)
+	% Headings: Helvetica / Latin Modern Sans (via \sffamily)
+	\usepackage{palatino}
+	\usepackage{helvet}
+	\renewcommand{\familydefault}{\rmdefault}   % keep Palatino as body default
+	
+	
+	% ============================================================================
+	%  §2  CORE MATHEMATICS
+	% ============================================================================
+	\usepackage{amsmath}
+	\usepackage{amssymb}
+	\usepackage{amsthm}
+	\usepackage{mathtools}          % extends amsmath (coloneqq, dcases, etc.)
+	\usepackage{bm}                 % bold math: \bm{}
+	\usepackage{bbm}                % blackboard bold: \mathbbm{1}
+	\usepackage{nicefrac}           % inline fractions: \nicefrac{a}{b}
+	\usepackage{mathrsfs}           % script letters: \mathscr{}
+	\usepackage{dsfont}             % double-stroke: \mathds{}
+	\usepackage{cancel}             % diagonal cancellation in equations
+	
+	
+	% ============================================================================
+	%  §3  GRAPHICS AND DIAGRAMS
+	% ============================================================================
+	\usepackage{graphicx}
+	\usepackage{tikz}
+	\usetikzlibrary{%
+		arrows.meta,
+		angles,
+		calc,
+		chains,
+		decorations.markings,
+		decorations.pathreplacing,
+		decorations.text,
+		fit,
+		intersections,
+		matrix,
+		mindmap,
+		patterns,
+		positioning,
+		quotes,
+		backgrounds,
+		scopes,
+		shadows,
+		shapes,
+		shapes.geometric,
+		shapes.misc,
+		shapes.multipart,
+		shapes.symbols,
+		shadings,
+		trees,
+		3d%
+	}
+	\usepackage{pgfplots}
+	\pgfplotsset{compat=1.18}
+	\usepgfplotslibrary{polar, fillbetween, statistics, colormaps}
+	\usepackage{pgfplotstable}      % tabular data → pgfplots
+	\usepackage{float}
+	\usepackage{subcaption}
+	\usepackage{wrapfig}
+	\usepackage{forest}             % directory / concept trees
+	
+	
+	% ============================================================================
+	%  §4  TABLES
+	% ============================================================================
+	\usepackage{booktabs}           % professional horizontal rules
+	\usepackage{longtable}          % tables spanning multiple pages
+	\usepackage{tabularx}           % auto-width columns
+	\usepackage{array}              % extended column types
+	\usepackage{multirow}           % cells spanning rows
+	\usepackage{multicol}           % multi-column text sections
+	\usepackage{makecell}           % line-break inside cells
+	\usepackage{colortbl}           % coloured table cells
+	
+	
+	% ============================================================================
+	%  §5  PAGE GEOMETRY
+	%  Margins tuned for A4 screen reading:
+	%  comfortable reading width (~140 mm), room for margin notes.
+	% ============================================================================
+	\usepackage[%
+	a4paper,%
+	top    = 27mm,%
+	bottom = 30mm,%
+	inner  = 28mm,%
+	outer  = 24mm,%
+	headheight   = 16pt,%
+	marginparwidth = 22mm,%
+	marginparsep   =  6mm%
+	]{geometry}
+	
+	
+	% ============================================================================
+	%  §6  TYPOGRAPHY, SPACING, AND LAYOUT UTILITIES
+	% ============================================================================
+	\usepackage{setspace}
+	\setstretch{1.15}               % comfortable line spacing for screen
+	
+	\usepackage{parskip}
+	\setlength{\parindent}{0pt}
+	\setlength{\parskip}{6pt plus 2pt minus 1pt}
+	
+	\usepackage{emptypage}          % suppress headers on truly blank pages
+	\usepackage{pdflscape}          % landscape pages in portrait document
+	\usepackage{afterpage}          % execute command after current page
+	\usepackage{marginnote}         % margin annotations (survives floats)
+	\usepackage{soul}               % highlighting, letter-spacing
+	\usepackage{epigraph}           % quotations before chapters
+	\usepackage{pifont}             % Zapf Dingbats (\cmark, \xmark)
+	\usepackage{textcomp}           % additional text symbols
+	\usepackage{calc}               % length arithmetic
+	
+	
+	% ============================================================================
+	%  §7  COLOUR PALETTE  ── canonical names used throughout all 51 modules
+	% ============================================================================
+	\usepackage[table,dvipsnames]{xcolor}
+	
+	% ── Primary brand colours ────────────────────────────────────────────────────
+	\definecolor{NSFCblue}   {RGB}{ 10,  56, 101}   % deep institutional navy
+	\definecolor{NSFCgold}   {RGB}{184, 148,  36}   % warm gold
+	\definecolor{NSFCslate}  {RGB}{ 70,  90, 120}   % muted blue-grey
+	\definecolor{NSFCgrey}   {RGB}{100, 100, 110}   % neutral grey
+	\definecolor{NSFClightbg}{RGB}{245, 247, 252}   % near-white page tint
+	\definecolor{NSFCred}    {RGB}{180,  20,  20}   % alert / warning
+	\definecolor{NSFCgreen}  {RGB}{  0, 110,  60}   % finance / positive
+	\definecolor{NSFCpurple} {RGB}{100,  40, 140}   % ML / DL accent
+	\definecolor{NSFCorange} {RGB}{200,  90,  20}   % examples / applied
+	
+	% ── Additional colours used in title page ───────────────────────────────────
+	\definecolor{NSFCNavy}{RGB}{10,56,101}          % alias for NSFCblue
+	\colorlet{NSFCGold}{NSFCgold}                   % capital G variant
+	
+	% ── Box background tints ─────────────────────────────────────────────────────
+	\definecolor{DefBg}      {RGB}{237, 245, 255}   % definition boxes
+	\definecolor{ThmBg}      {RGB}{255, 250, 237}   % theorem boxes
+	\definecolor{FinBg}      {RGB}{237, 252, 244}   % financial connection
+	\definecolor{MLBg}       {RGB}{248, 244, 255}   % ML / DL connection
+	\definecolor{WarnBg}     {RGB}{255, 243, 237}   % important notes
+	\definecolor{ProbBg}     {RGB}{248, 248, 252}   % problem sets
+	\definecolor{CodeBg}     {RGB}{248, 248, 248}   % code blocks
+	
+	% ── Problem tier colours ──────────────────────────────────────────────────────
+	\definecolor{TierI}      {RGB}{ 30, 120,  60}   % foundational  (green)
+	\definecolor{TierII}     {RGB}{ 30,  60, 130}   % applied       (blue)
+	\definecolor{TierIII}    {RGB}{130,  20,  20}   % research grade (red)
+	
+	% ── Hyperlink colours (referenced again in §23 hyperref setup) ────────────────
+	\definecolor{LinkBlue}   {RGB}{ 10,  56, 101}
+	\definecolor{CiteGreen}  {RGB}{ 34, 120,  34}
+	\definecolor{UrlGold}    {RGB}{160, 120,   0}
+	
+	\colorlet{nsblue}{NSFCblue}
+	\colorlet{nsred}{NSFCred}
+	\colorlet{nsorange}{NSFCorange}
+	\colorlet{nsgreen}{NSFCgreen}
+	%
+	% ── Aliases for problem tier colours (used in Module A‑2 problem headings) ──────
+	\colorlet{tier1col}{TierI}
+	\colorlet{tier2col}{TierII}
+	\colorlet{tier3col}{TierIII}
+	
+	% ── Aliases for problem tier colours ──────────────────────
+	\colorlet{tier1col}{TierI}
+	\colorlet{tier2col}{TierII}
+	\colorlet{tier3col}{TierIII}
+	
+	% ============================================================================
+	%  §8  CODE LISTINGS
+	% ============================================================================
+	\usepackage{listings}
+	
+	\lstdefinestyle{pythonstyle}{%
+		language         = Python,
+		backgroundcolor  = \color{CodeBg},
+		basicstyle       = \ttfamily\footnotesize,
+		keywordstyle     = \color{NSFCblue}\bfseries,
+		commentstyle     = \color{NSFCgrey}\itshape,
+		stringstyle      = \color{NSFCred},
+		numberstyle      = \tiny\color{NSFCgrey},
+		numbers          = left,
+		numbersep        = 8pt,
+		breaklines       = true,
+		frame            = single,
+		framesep         = 4pt,
+		rulecolor        = \color{NSFCslate!40},
+		showstringspaces = false,
+		tabsize          = 4,
+		captionpos       = b,
+		aboveskip        = 8pt,
+		belowskip        = 6pt%
+	}
+	
+	\lstdefinestyle{cppstyle}{%
+		language         = C++,
+		backgroundcolor  = \color{CodeBg},
+		basicstyle       = \ttfamily\footnotesize,
+		keywordstyle     = \color{NSFCblue}\bfseries,
+		commentstyle     = \color{NSFCgrey}\itshape,
+		stringstyle      = \color{NSFCred},
+		numberstyle      = \tiny\color{NSFCgrey},
+		numbers          = left,
+		numbersep        = 8pt,
+		breaklines       = true,
+		frame            = single,
+		framesep         = 4pt,
+		rulecolor        = \color{NSFCslate!40},
+		showstringspaces = false,
+		tabsize          = 4,
+		captionpos       = b,
+		morekeywords     = {alignas, constexpr, nullptr, auto, decltype,
+			noexcept, override, final, static_assert,
+			unique_ptr, shared_ptr, make_unique, make_shared}%
+	}
+	
+	\lstdefinestyle{rstyle}{%
+		language         = R,
+		backgroundcolor  = \color{CodeBg},
+		basicstyle       = \ttfamily\footnotesize,
+		keywordstyle     = \color{NSFCblue}\bfseries,
+		commentstyle     = \color{NSFCgrey}\itshape,
+		stringstyle      = \color{NSFCgreen},
+		numberstyle      = \tiny\color{NSFCgrey},
+		numbers          = left,
+		numbersep        = 8pt,
+		breaklines       = true,
+		frame            = single,
+		framesep         = 4pt,
+		rulecolor        = \color{NSFCslate!40},
+		showstringspaces = false,
+		tabsize          = 2,
+		captionpos       = b%
+	}
+	
+	\lstdefinestyle{pseudostyle}{%
+		language         = {},
+		backgroundcolor  = \color{NSFClightbg},
+		basicstyle       = \ttfamily\small,
+		keywordstyle     = \color{NSFCblue}\bfseries,
+		commentstyle     = \color{NSFCgrey}\itshape,
+		numbers          = none,
+		breaklines       = true,
+		frame            = single,
+		framesep         = 4pt,
+		rulecolor        = \color{NSFCblue!30}%
+	}
+	
+	% Set Python as the document-wide default listing style
+	\lstset{style=pythonstyle}
+	
+	
+	% ============================================================================
+	%  §9  ALGORITHMS
+	% ============================================================================
+	\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+	\SetAlgoLined
+	\SetKwComment{Comment}{// }{}
+	
+	
+	% ============================================================================
+	%  §10  FLOATS AND CAPTIONS
+	% ============================================================================
+	\usepackage[%
+	font      = {small, sf},%
+	labelfont = {bf, color=NSFCblue},%
+	labelsep  = period%
+	]{caption}
+	\usepackage{placeins}           % \FloatBarrier
+	
+	
+	% ============================================================================
+	%  §11  LISTS
+	% ============================================================================
+	\usepackage{enumitem}
+	\setlist[itemize,1]{label=\textcolor{NSFCblue}{\textbullet},  leftmargin=1.6em}
+	\setlist[itemize,2]{label=\textcolor{NSFCgold}{$\circ$},      leftmargin=1.4em}
+	\setlist[itemize,3]{label=\textcolor{NSFCgrey}{$\cdot$},      leftmargin=1.2em}
+	\setlist[enumerate,1]{leftmargin=1.8em}
+	\setlist[enumerate,2]{leftmargin=1.5em, label=\alph*.}
+	
+	
+	% ============================================================================
+	%  §12  MODULE METADATA MACROS
+	%  Set these via \renewcommand{} in each module's root .tex file,
+	%  AFTER \input{preamble} but BEFORE \begin{document}.
+		% ============================================================================
+		\newcommand{\NSFCmodule}  {??}                        % e.g. A-1
+		\newcommand{\NSFCtrack}   {NSFC Blueprint}            % e.g. Track A — Mathematics
+		\newcommand{\NSFCmodname} {Module Title}              % full module name
+		\newcommand{\NSFCphase}   {Phase ?? of ??}            % e.g. Phase 1 of 15
+		\newcommand{\NSFCversion} {5.8.60}                    % semantic version
+		\newcommand{\NSFCpublisher}{NSFC Global Research Center IN}
+		\newcommand{\NSFCeqpfx}   {??}                        % equation prefix, e.g. A1
+		\newcommand{\ii}{\mathrm{i}}            % imaginary unit
+		
+		% ============================================================================
+		%  §13  SECTION AND TITLE FORMATTING
+		% ============================================================================
+		\usepackage{tocloft}
+		\renewcommand{\cftchapfont}   {\sffamily\bfseries\color{NSFCblue}}
+		\renewcommand{\cftchappagefont}{\sffamily\bfseries\color{NSFCblue}}
+		\renewcommand{\cftsecfont}    {\sffamily\color{NSFCblue}}
+		\renewcommand{\cftsubsecfont} {\sffamily\small}
+		\setlength{\cftbeforechapskip}{6pt}
+		\setlength{\cftbeforesecskip} {2pt}
+		
+		\usepackage{titlesec}
+		\usepackage{titletoc}
+		
+		% ── Chapter ──────────────────────────────────────────────────────────────────
+		%  Top gold rule → chapter number → chapter title → bottom gold rule.
+		\titleformat{\chapter}[display]
+		{\normalfont\sffamily\bfseries\color{NSFCblue}}
+		{%
+			\color{NSFCgold}\rule{\textwidth}{2pt}\\[4pt]%
+			\Large\color{NSFCblue}\sffamily\bfseries%
+			\chaptertitlename\ \thechapter%
+		}
+		{10pt}
+		{\Huge\sffamily\bfseries\color{NSFCblue}}
+		[\vspace{4pt}\color{NSFCgold}\rule{\textwidth}{2pt}]
+		
+		\titlespacing*{\chapter}  {0pt}{-16pt}{28pt}
+		
+		% ── Section ──────────────────────────────────────────────────────────────────
+		%   FIXED: wrapped the last optional argument in braces to avoid parser confusion
+		\titleformat{\section}
+		{\normalfont\sffamily\Large\bfseries\color{NSFCblue}}
+		{\thesection}{1em}{}
+		[{\vspace{1pt}\color{NSFCgold}\titlerule[0.8pt]}]
+		\titlespacing*{\section}  {0pt}{18pt}{8pt}
+		
+		% ── Subsection ───────────────────────────────────────────────────────────────
+		\titleformat{\subsection}
+		{\normalfont\sffamily\large\bfseries\color{NSFCslate}}
+		{\thesubsection}{1em}{}
+		\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+		
+		% ── Subsubsection ────────────────────────────────────────────────────────────
+		\titleformat{\subsubsection}
+		{\normalfont\sffamily\normalsize\bfseries\color{NSFCgrey}}
+		{\thesubsubsection}{1em}{}
+		\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+		
+		% ── Paragraph ────────────────────────────────────────────────────────────────
+		\titleformat{\paragraph}[runin]
+		{\normalfont\normalsize\bfseries\color{NSFCblue}}
+		{}{0pt}{}[.\enspace]
+		\titlespacing*{\paragraph}{0pt}{6pt}{4pt}
+		
+		
+		% ============================================================================
+		%  §14  HEADERS AND FOOTERS
+		% ============================================================================
+		\usepackage{fancyhdr}
+		\setlength{\headheight}{16pt}
+		
+		\pagestyle{fancy}
+		\fancyhf{}
+		
+		% Left-even page: Module code + Module name
+		\fancyhead[LE]{%
+			\small\sffamily\color{NSFCgrey}%
+			\textcolor{NSFCblue}{\textbf{Module \NSFCmodule}}%
+			\enspace$\cdot$\enspace\NSFCmodname%
+		}
+		% Right-odd page: Track + Version
+		\fancyhead[RO]{%
+			\small\sffamily\color{NSFCgrey}%
+			\NSFCtrack\enspace$\cdot$\enspace%
+			\textcolor{NSFCblue}{\textbf{v\NSFCversion}}%
+		}
+		% Right-even: chapter mark;  Left-odd: section mark
+		\fancyhead[RE]{\small\sffamily\color{NSFCslate}\leftmark}
+		\fancyhead[LO]{\small\sffamily\color{NSFCslate}\rightmark}
+		
+		% Folio (page number) — outer corners
+		\fancyfoot[LE,RO]{\small\sffamily\color{NSFCgrey}\thepage}
+		% Publisher — centre
+		\fancyfoot[CE,CO]{%
+			\small\sffamily\color{NSFCgold}\NSFCpublisher%
+		}
+		
+		% Coloured rules: blue head, gold foot
+		\renewcommand{\headrulewidth}{0.6pt}
+		\renewcommand{\footrulewidth}{0.4pt}
+		\renewcommand{\headrule}{%
+			\color{NSFCblue}\hrule width\headwidth height\headrulewidth\vss}
+		\renewcommand{\footrule}{%
+			\vskip-\footrulewidth\color{NSFCgold}%
+			\hrule width\headwidth height\footrulewidth}
+		
+		% Plain style — chapter opening pages show only folio, gold foot rule
+		\fancypagestyle{plain}{%
+			\fancyhf{}%
+			\fancyfoot[C]{\small\sffamily\color{NSFCgrey}\thepage}%
+			\renewcommand{\headrulewidth}{0pt}%
+			\renewcommand{\footrulewidth}{0.4pt}%
+			\renewcommand{\footrule}{%
+				\vskip-\footrulewidth\color{NSFCgold}%
+				\hrule width\headwidth height\footrulewidth}%
+		}
+		
+		
+		% ============================================================================
+		%  §15  TABLE OF CONTENTS STYLING
+		% ============================================================================
+		% Moved to §13 above to avoid tocloft warning
+		
+		% ============================================================================
+		%  §16  EQUATION, FIGURE, AND TABLE NUMBERING
+		% ============================================================================
+		\numberwithin{equation}{section}
+		\numberwithin{figure}  {section}
+		\numberwithin{table}   {section}
+		
+		
+		% ============================================================================
+		%  §17  THEOREM-LIKE ENVIRONMENTS  (amsthm)
+		%  One definition per environment — no re-declarations in module files.
+		% ============================================================================
+		
+		% ── Custom amsthm styles ─────────────────────────────────────────────────────
+		\newtheoremstyle{NSFCthm}%   Theorems, Propositions, Lemmas, Corollaries
+		{8pt}{8pt}%                above / below space
+		{\itshape}%                body font
+		{0pt}%                     indent
+		{\bfseries\sffamily\color{NSFCblue}}{.}{.5em}{}
+		
+		\newtheoremstyle{NSFCdef}%   Definitions, Examples, Exercises
+		{8pt}{8pt}{\normalfont}{0pt}%
+		{\bfseries\sffamily\color{NSFCblue}}{.}{.5em}{}
+		
+		\newtheoremstyle{NSFCrem}%   Remarks, Notes, Notation
+		{6pt}{6pt}{\normalfont\itshape}{0pt}%
+		{\bfseries\sffamily\color{NSFCslate}}{.}{.5em}{}
+		
+		% ── Theorem-class environments ───────────────────────────────────────────────
+		\theoremstyle{NSFCthm}
+		\newtheorem{theorem}    {Theorem}    [section]
+		\newtheorem{proposition}{Proposition}[section]
+		\newtheorem{lemma}      {Lemma}      [section]
+		\newtheorem{corollary}  {Corollary}  [section]
+		\newtheorem{assumption} {Assumption} [section]
+		
+		% ── Definition-class environments ────────────────────────────────────────────
+		\theoremstyle{NSFCdef}
+		\newtheorem{definition}   {Definition}[section]
+		\newtheorem{example}      {Example}   [section]
+		\newtheorem{exercise}     {Exercise}  [section]
+		\newtheorem{algorithm_env}{Algorithm} [section]
+		
+		% ── Remark-class environments (unnumbered) ────────────────────────────────────
+		\theoremstyle{NSFCrem}
+		\newtheorem*{remark}  {Remark}
+		\newtheorem*{note}    {Note}
+		\newtheorem*{notation}{Notation}
+		
+		% ── Proof QED symbol ─────────────────────────────────────────────────────────
+		\renewcommand{\qedsymbol}{$\textcolor{NSFCblue}{\blacksquare}$}
+		
+		
+		% ============================================================================
+		%  §18  CUSTOM TCOLORBOX ENVIRONMENTS
+		% ============================================================================
+		\usepackage[most]{tcolorbox}
+		\tcbuselibrary{breakable, skins, theorems, listings}
+		
+		% ── Shared base style ────────────────────────────────────────────────────────
+		\tcbset{
+			NSFCbase/.style={%
+				enhanced, breakable,
+				arc=3pt, outer arc=3pt,
+				boxrule=0.8pt,
+				left=6pt, right=6pt, top=5pt, bottom=5pt,
+				fonttitle=\bfseries\sffamily\small,
+				separator sign={\enspace$\cdot$\enspace}%
+			}%
+		}
+		
+		% Helper: floating attachment style used by named boxes
+		\tcbset{
+			NSFCtitle/.style={%
+				attach boxed title to top left={yshift=-2mm, xshift=4mm},
+				boxed title style={arc=2pt, boxrule=0pt}%
+			}%
+		}
+		
+		% ── Key Concept / Key Result ─────────────────────────────────────────────────
+		\newtcolorbox{keybox}[1][Key Concept]{%
+			NSFCbase, NSFCtitle,
+			colback=NSFClightbg, colframe=NSFCblue,
+			colbacktitle=NSFCblue, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Definition ───────────────────────────────────────────────────────────────
+		\newtcolorbox{definitionbox}[1][Definition]{%
+			NSFCbase, NSFCtitle,
+			colback=DefBg, colframe=NSFCblue,
+			colbacktitle=NSFCblue, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Theorem ──────────────────────────────────────────────────────────────────
+		\newtcolorbox{theorembox}[1][Theorem]{%
+			NSFCbase, NSFCtitle,
+			colback=ThmBg, colframe=NSFCgold,
+			colbacktitle=NSFCgold!90!black, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Financial Connection ─────────────────────────────────────────────────────
+		\newtcolorbox{financebox}[1][Financial Connection]{%
+			NSFCbase, NSFCtitle,
+			colback=FinBg, colframe=NSFCgreen,
+			colbacktitle=NSFCgreen, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Machine Learning / Deep Learning Connection ───────────────────────────────
+		\newtcolorbox{mlbox}[1][Machine Learning Connection]{%
+			NSFCbase, NSFCtitle,
+			colback=MLBg, colframe=NSFCpurple,
+			colbacktitle=NSFCpurple, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Important Note / Warning ─────────────────────────────────────────────────
+		\newtcolorbox{notebox}[1][Important Note]{%
+			NSFCbase, NSFCtitle,
+			colback=WarnBg, colframe=NSFCred,
+			colbacktitle=NSFCred, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Worked Example ───────────────────────────────────────────────────────────
+		\newtcolorbox{examplebox}[1][Worked Example]{%
+			NSFCbase, NSFCtitle,
+			colback=white, colframe=NSFCorange,
+			colbacktitle=NSFCorange, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Derivation ───────────────────────────────────────────────────────────────
+		\newtcolorbox{derivationbox}[1][Derivation]{%
+			NSFCbase,
+			colback=white, colframe=NSFCblue!40,
+			fonttitle=\bfseries\sffamily\small,
+			title={#1}%
+		}
+		
+		% ── Equation Highlight ───────────────────────────────────────────────────────
+		\newtcolorbox{equationbox}{%
+			NSFCbase,
+			colback=NSFCblue!4!white, colframe=NSFCslate,
+			boxrule=0.6pt%
+		}
+		
+		% ── Module Milestone ─────────────────────────────────────────────────────────
+		\newtcolorbox{milestonebox}[1][Module Milestone]{%
+			NSFCbase, NSFCtitle,
+			colback=NSFCgold!8!white, colframe=NSFCgold,
+			colbacktitle=NSFCgold!85!black, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Module Header Card ───────────────────────────────────────────────────────
+		%  Usage: \begin{moduleheadbox}{A-1}{Arithmetic and Pre-Algebra}
+			%                              {Track A — Mathematics}{Weeks 1–12}
+			%                              {None}
+			%         \end{moduleheadbox}
+		\newtcolorbox{moduleheadbox}[5]{%   {code}{name}{track}{weeks}{prereqs}
+			NSFCbase, NSFCtitle,
+			colback=NSFClightbg, colframe=NSFCblue,
+			colbacktitle=NSFCblue, coltitle=white,
+			title={Module #1 \;$|$\; #2},
+			before upper={%
+				\begin{tabular}{@{}l l @{\hspace{22pt}} l l @{}}
+					\textbf{Track:} & #3 & \textbf{Weeks:} & #4 \\[3pt]
+					\textbf{Prerequisites:} & \multicolumn{3}{l}{#5}
+				\end{tabular}\vspace{4pt}%
+			}%
+		}
+		
+		% ── Tier Problem Boxes ───────────────────────────────────────────────────────
+		\newtcolorbox{tier1box}[1][Tier I — Foundational]{%
+			NSFCbase, NSFCtitle,
+			colback=TierI!6!white, colframe=TierI,
+			colbacktitle=TierI, coltitle=white,
+			title={#1}%
+		}
+		\newtcolorbox{tier2box}[1][Tier II — Applied]{%
+			NSFCbase, NSFCtitle,
+			colback=TierII!6!white, colframe=TierII,
+			colbacktitle=TierII, coltitle=white,
+			title={#1}%
+		}
+		\newtcolorbox{tier3box}[1][Tier III — Research Grade]{%
+			NSFCbase, NSFCtitle,
+			colback=TierIII!6!white, colframe=TierIII,
+			colbacktitle=TierIII, coltitle=white,
+			title={#1}%
+		}
+		
+		% ── Named Problem Variant (used by Track B modules) ───────────────────────────
+		%  Usage: \begin{problemT1}{Problem 1 — Title} … \end{problemT1}
+		\newtcolorbox{problemT1}[1]{tier1box=#1}
+		\newtcolorbox{problemT2}[1]{tier2box=#1}
+		\newtcolorbox{problemT3}[1]{tier3box=#1}
+		
+		
+		% ============================================================================
+		%  §19  MDFRAMED STYLES
+		%  Available for inline use within amsthm environments.
+		% ============================================================================
+		\usepackage{mdframed}
+		
+		\mdfdefinestyle{NSFCthmframe}{%
+			linecolor=NSFCblue, linewidth=1.2pt,
+			backgroundcolor=ThmBg,
+			innertopmargin=6pt, innerbottommargin=6pt,
+			innerleftmargin=10pt, innerrightmargin=10pt,
+			skipabove=8pt, skipbelow=8pt%
+		}
+		\mdfdefinestyle{NSFCdefframe}{%
+			linecolor=NSFCblue, linewidth=1.2pt,
+			backgroundcolor=DefBg,
+			innertopmargin=6pt, innerbottommargin=6pt,
+			innerleftmargin=10pt, innerrightmargin=10pt,
+			skipabove=8pt, skipbelow=8pt%
+		}
+		\mdfdefinestyle{NSFCwarnframe}{%
+			linecolor=NSFCred, linewidth=1.4pt,
+			backgroundcolor=WarnBg,
+			innertopmargin=6pt, innerbottommargin=6pt,
+			innerleftmargin=10pt, innerrightmargin=10pt,
+			skipabove=8pt, skipbelow=8pt%
+		}
+		
+		% Gold left-bar equation highlight (used in Track C/D/E modules)
+		\newmdenv[%
+		linecolor=NSFCgold, linewidth=1.5pt,
+		topline=false, bottomline=false, rightline=false,
+		leftmargin=8pt, innerleftmargin=8pt,
+		innerrightmargin=4pt, innertopmargin=4pt, innerbottommargin=4pt,
+		backgroundcolor=NSFClightbg%
+		]{eqnleftbar}
+		
+		
+		% ============================================================================
+		%  §20  FOREST DIRECTORY / CONCEPT TREE STYLE
+		% ============================================================================
+		\forestset{
+			nsfc dir tree/.style={
+				for tree={
+					font          = \ttfamily\small,
+					grow'         = 0,
+					child anchor  = west,
+					parent anchor = south,
+					anchor        = west,
+					calign        = first,
+					edge path     = {
+						\noexpand\path [draw, \forestoption{edge}]
+						(!u.south west) +(7.5pt,0) |-
+						node[fill,inner sep=1.25pt] {} (.child anchor)
+						\forestoption{edge label};
+					},
+					before typesetting nodes={
+						if n=1{insert before={[,phantom]}}{}
+					},
+					fit           = band,
+					before computing xy = {l=20pt},
+				},
+				where level=0{%
+					text  = \color{NSFCblue}\bfseries\sffamily,
+					draw  = NSFCblue, fill=NSFCblue!8,
+					rounded corners, inner sep=3pt%
+				}{},
+				where level=1{ text=\color{NSFCblue}\sffamily }{},
+				where level>=2{ text=\color{NSFCgrey} }{},
+			},
+		}
+		
+		
+		% ============================================================================
+		%  §21  BACK MATTER — INDEX AND APPENDICES
+		% ============================================================================
+		\usepackage{appendix}
+		\usepackage{makeidx}
+		\makeindex
+		
+		
+		% ============================================================================
+		%  §22  GLOSSARIES AND ACRONYMS
+		% ============================================================================
+		\usepackage[acronym, toc, nogroupskip]{glossaries}
+		
+		% ── Standard acronyms (all 51 modules) ───────────────────────────────────────
+		\newacronym{bm}   {BM}   {Brownian Motion}
+		\newacronym{sde}  {SDE}  {Stochastic Differential Equation}
+		\newacronym{pde}  {PDE}  {Partial Differential Equation}
+		\newacronym{ode}  {ODE}  {Ordinary Differential Equation}
+		\newacronym{bs}   {BS}   {Black-Scholes}
+		\newacronym{var}  {VaR}  {Value at Risk}
+		\newacronym{cvar} {CVaR} {Conditional Value at Risk}
+		\newacronym{es}   {ES}   {Expected Shortfall}
+		\newacronym{capm} {CAPM} {Capital Asset Pricing Model}
+		\newacronym{apt}  {APT}  {Arbitrage Pricing Theory}
+		\newacronym{mpt}  {MPT}  {Modern Portfolio Theory}
+		\newacronym{lstm} {LSTM} {Long Short-Term Memory}
+		\newacronym{gru}  {GRU}  {Gated Recurrent Unit}
+		\newacronym{cnn}  {CNN}  {Convolutional Neural Network}
+		\newacronym{rnn}  {RNN}  {Recurrent Neural Network}
+		\newacronym{vae}  {VAE}  {Variational Autoencoder}
+		\newacronym{gan}  {GAN}  {Generative Adversarial Network}
+		\newacronym{rl}   {RL}   {Reinforcement Learning}
+		\newacronym{dqn}  {DQN}  {Deep Q-Network}
+		\newacronym{ppo}  {PPO}  {Proximal Policy Optimization}
+		\newacronym{nlp}  {NLP}  {Natural Language Processing}
+		\newacronym{hft}  {HFT}  {High-Frequency Trading}
+		\newacronym{oms}  {OMS}  {Order Management System}
+		\newacronym{svd}  {SVD}  {Singular Value Decomposition}
+		\newacronym{pca}  {PCA}  {Principal Component Analysis}
+		\newacronym{mle}  {MLE}  {Maximum Likelihood Estimation}
+		\newacronym{ols}  {OLS}  {Ordinary Least Squares}
+		\newacronym{sec}  {SEC}  {Securities and Exchange Commission}
+		\newacronym{cftc} {CFTC} {Commodity Futures Trading Commission}
+		\newacronym{ria}  {RIA}  {Registered Investment Adviser}
+		\newacronym{aum}  {AUM}  {Assets Under Management}
+		\newacronym{swf}  {SWF}  {Sovereign Wealth Fund}
+		\newacronym{roi}  {ROI}  {Return on Investment}
+		\newacronym{eod}  {EOD}  {End of Day}
+		\newacronym{kl}   {KL}   {Kullback-Leibler}
+		\newacronym{mpc}  {MPC}  {Model Predictive Control}
+		\newacronym{etf}  {ETF}  {Exchange-Traded Fund}
+		\newacronym{pnl}  {P\&L} {Profit and Loss}
+		
+		\makeglossaries
+		
+		
+		% ============================================================================
+		%  §23  BIBLIOGRAPHY  (biblatex / biber — modern, unicode-safe)
+		%
+		%  Add per-module bibliography files in the root .tex with:
+		%       \addbibresource{nsfc-a1.bib}
+		% ============================================================================
+		\usepackage[%
+		backend      = biber,%
+		style        = authoryear,%
+		sorting      = nyt,%
+		maxcitenames = 3,%
+		maxbibnames  = 6,%
+		giveninits   = true,%
+		uniquename   = init%
+		]{biblatex}
+		
+		
+		% ============================================================================
+		%  §24  CROSS-REFERENCES AND PDF METADATA
+		%
+		%  CRITICAL: hyperref must be loaded AFTER all other packages.
+		%            cleveref and bookmark must come AFTER hyperref.
+		% ============================================================================
+		\usepackage[%
+		unicode,%
+		colorlinks        = true,%
+		linkcolor         = LinkBlue,%
+		citecolor         = CiteGreen,%
+		urlcolor          = UrlGold,%
+		bookmarks         = true,%
+		bookmarksnumbered = true,%
+		bookmarksopen     = true,%
+		pdftitle    = {Institutional Quantitative Finance Training Blueprint},%
+		pdfauthor   = {NSFC Global Research Center IN},%
+		pdfsubject  = {Quantitative Finance Education}%
+		]{hyperref}
+		
+		\hypersetup{
+			pdfkeywords = {quantitative finance, stochastic calculus, deep learning,
+				algorithmic trading, risk management, portfolio optimisation,
+				NSFC, machine learning}
+		}
+		
+		\usepackage{bookmark}
+		\usepackage[capitalise, noabbrev]{cleveref}
+		
+		% cleveref names
+		\crefname{theorem}    {Theorem}    {Theorems}
+		\crefname{proposition}{Proposition}{Propositions}
+		\crefname{lemma}      {Lemma}      {Lemmas}
+		\crefname{corollary}  {Corollary}  {Corollaries}
+		\crefname{definition} {Definition} {Definitions}
+		\crefname{example}    {Example}    {Examples}
+		\crefname{exercise}   {Exercise}   {Exercises}
+		\crefname{equation}   {Eq.}        {Eqs.}
+		\crefname{figure}     {Figure}     {Figures}
+		\crefname{table}      {Table}      {Tables}
+		\crefname{section}    {Section}    {Sections}
+		
+		
+		% ============================================================================
+		%  §25  MATHEMATICAL NOTATION — CATEGORY 1: GENERAL MATHEMATICS
+		% ============================================================================
+		
+		% ── Number systems and function spaces ───────────────────────────────────────
+		\newcommand{\R}  {\mathbb{R}}
+		\newcommand{\N}  {\mathbb{N}}
+		\newcommand{\Z}  {\mathbb{Z}}
+		\newcommand{\C}  {\mathbb{C}}
+		\newcommand{\Q}  {\mathbb{Q}}
+		\newcommand{\F}  {\mathcal{F}}       % filtration / generic field
+		\newcommand{\Hil}{\mathcal{H}}       % Hilbert space
+		
+		% ── Probability and measure ──────────────────────────────────────────────────
+		%  \PP  — probability measure   (usage: \PP, \PP(A), \PP_Q)
+		%  \QM  — risk-neutral measure
+		%  \E   — expectation operator  (usage: \E[X_t], \E_t[\,\cdot\,])
+		%  \EE  — expectation with auto-sized brackets (usage: \EE{X_t})
+		\newcommand{\PP} {\mathbb{P}}
+		\newcommand{\QM} {\mathbb{Q}}
+		\newcommand{\E}  {\mathbb{E}}
+		
+		\newcommand{\EE} [1]{\mathbb{E}\!\left[#1\right]}
+		\newcommand{\EQ} [1]{\mathbb{E}^{\mathbb{Q}}\!\left[#1\right]}
+		\newcommand{\Econd}[2]{\mathbb{E}\!\left[\,#1\;\middle|\;#2\right]}
+		
+		% Probability measure shorthand
+		\newcommand{\Prob}[1]{\PP\!\left(#1\right)}
+		
+		% Variance, Covariance, Correlation — operator style (brackets manual)
+		\DeclareMathOperator{\VarOp}  {Var}
+		\DeclareMathOperator{\CovOp}  {Cov}
+		\DeclareMathOperator{\CorrOp} {Corr}
+		% Bracketed shorthand versions
+		\newcommand{\Var} [1]{\VarOp\!\left[#1\right]}
+		\newcommand{\Cov} [2]{\CovOp\!\left[#1,\,#2\right]}
+		\newcommand{\Corr}[2]{\CorrOp\!\left[#1,\,#2\right]}
+		
+		% ── Calculus and analysis ─────────────────────────────────────────────────────
+		\newcommand{\dd}     {\,\mathrm{d}}           % differential: \dd t
+		\newcommand{\dif}    {\mathrm{d}}             % plain differential: \dif t
+		\newcommand{\dW}     {\,\mathrm{d}W}
+		\newcommand{\dt}     {\,\mathrm{d}t}
+		\newcommand{\ds}     {\,\mathrm{d}s}
+		\newcommand{\dP}     {\,\mathrm{d}\PP}
+		\newcommand{\dQ}     {\,\mathrm{d}\QM}
+		\newcommand{\abs}    [1]{\left\lvert #1 \right\rvert}
+		\newcommand{\norm}   [1]{\left\lVert #1 \right\rVert}
+		\newcommand{\ip}     [2]{\left\langle #1,\,#2 \right\rangle}
+		\newcommand{\pderiv} [2]{\dfrac{\partial #1}{\partial #2}}
+		\newcommand{\ppderiv}[3]{\dfrac{\partial^{2} #1}{\partial #2\,\partial #3}}
+		\newcommand{\dv}     [2]{\dfrac{\mathrm{d}#1}{\mathrm{d}#2}}
+		\newcommand{\ddx}    {\dfrac{\mathrm{d}}{\mathrm{d}x}}
+		\newcommand{\eps}    {\varepsilon}
+		\newcommand{\defeq}  {\coloneqq}             % :=
+		
+		% ── Linear algebra ───────────────────────────────────────────────────────────
+		\newcommand{\bvec}   [1]{\bm{#1}}            % bold vector: \bvec{w}
+		\newcommand{\bmat}   [1]{\mathbf{#1}}        % bold matrix: \bmat{A}
+		\newcommand{\T}      {^{\!\top}}             % transpose
+		\newcommand{\inv}    {^{-1}}                 % inverse
+		\DeclareMathOperator{\tr}   {tr}
+		\DeclareMathOperator{\rank} {rank}
+		\DeclareMathOperator{\diag} {diag}
+		\DeclareMathOperator{\spann}{span}
+		\DeclareMathOperator{\sign} {sign}
+		\DeclareMathOperator{\sgn}  {sgn}
+		
+		% ── Indicator and sigma-algebras ─────────────────────────────────────────────
+		\newcommand{\one}    [1]{\mathbbm{1}_{\!\{#1\}}}   % indicator \one{A \cap B}
+		\newcommand{\calF}   {\mathcal{F}}
+		\newcommand{\calG}   {\mathcal{G}}
+		\newcommand{\calB}   {\mathcal{B}}           % Borel sigma-algebra
+		\newcommand{\calL}   {\mathcal{L}}
+		\newcommand{\calA}   {\mathcal{A}}
+		\newcommand{\calN}   {\mathcal{N}}           % normal distribution
+		\newcommand{\Filtr}  {\mathbb{F}}            % filtration (script)
+		
+		% ── Extrema and optimisation ─────────────────────────────────────────────────
+		\DeclareMathOperator*{\argmin}{arg\,min}
+		\DeclareMathOperator*{\argmax}{arg\,max}
+		\DeclareMathOperator{\esssup} {ess\,sup}
+		
+		% ── Trigonometric inverse functions (not in base LaTeX) ───────────────────────
+		\providecommand{\arcsec} {\operatorname{arcsec}}
+		\providecommand{\arccsc} {\operatorname{arccsc}}
+		\providecommand{\arccot} {\operatorname{arccot}}
+		\providecommand{\csch}   {\operatorname{csch}}
+		\providecommand{\sech}   {\operatorname{sech}}
+		
+		
+		% ============================================================================
+		%  §26  MATHEMATICAL NOTATION — CATEGORY 2: QUANTITATIVE FINANCE
+		% ============================================================================
+		\newcommand{\portfolio} {\bvec{w}}           % portfolio weight vector
+		\newcommand{\returns}   {\bvec{r}}           % return vector
+		\newcommand{\covarmat}  {\bm{\Sigma}}        % covariance matrix
+		
+		\newcommand{\sharpe}    {\mathrm{SR}}
+		\newcommand{\DSR}       {\mathrm{DSR}}       % deflated Sharpe ratio
+		\newcommand{\DSRhat}    {\widehat{\mathrm{DSR}}}
+		
+		\newcommand{\VaR}  [1] {\mathrm{VaR}_{#1}}
+		\newcommand{\CVaR} [1] {\mathrm{CVaR}_{#1}}
+		\newcommand{\ES}   [1] {\mathrm{ES}_{#1}}   % Expected Shortfall
+		\newcommand{\pnl}       {\text{P\&L}}
+		
+		\newcommand{\BS}        {\mathrm{BS}}        % Black-Scholes operator
+		\newcommand{\StochExp}  {\mathcal{E}}        % Doléans-Dade exponential
+		\newcommand{\simloc}    {\sigma_{\mathrm{loc}}}
+		\newcommand{\mpr}       {\theta}             % market price of risk
+		\newcommand{\RNd}       {\mathrm{d}\QM/\mathrm{d}\PP}
+		
+		% ── Black-Scholes Greeks ─────────────────────────────────────────────────────
+		\newcommand{\gDelta}    {\Delta}
+		\newcommand{\gGamma}    {\Gamma}
+		\newcommand{\gVega}     {\mathcal{V}}
+		\newcommand{\gTheta}    {\Theta}
+		\newcommand{\gRho}      {\varrho}
+		
+		% ── Stochastic calculus helpers ──────────────────────────────────────────────
+		\newcommand{\BM}        {\{W_t\}_{t\ge0}}
+		\newcommand{\QV}   [1] {[#1,#1]}            % quadratic variation
+		\newcommand{\Nd}        {\mathcal{N}}        % Normal distribution: \Nd(\mu,\sigma^2)
+		\newcommand{\dX}        {\,\mathrm{d}X}
+		\newcommand{\dS}        {\,\mathrm{d}S}
+		
+		
+		% ============================================================================
+		%  §27  MATHEMATICAL NOTATION — CATEGORY 3: DEEP LEARNING AND ML
+		% ============================================================================
+		\newcommand{\weight}    [1]{\bmat{W}^{(#1)}}
+		\newcommand{\bias}      [1]{\bvec{b}^{(#1)}}
+		\newcommand{\activation}{\sigma}             % activation function
+		\newcommand{\loss}      {\mathcal{L}}        % loss function
+		\newcommand{\gradient}  [1]{\nabla_{#1}}
+		\newcommand{\attention} [1]{\mathrm{Attn}\!\left(#1\right)}
+		\newcommand{\softmax}   {\operatorname{softmax}}
+		\newcommand{\KLdiv} [2]{D_{\mathrm{KL}}\!\left(#1\,\|\,#2\right)}
+		\newcommand{\Lp}    [1]{L^{#1}}             % L^p space
+		
+		% NLP-specific
+		\newcommand{\tf}        {\mathrm{TF}}
+		\newcommand{\idf}       {\mathrm{IDF}}
+		\newcommand{\pmi}       {\mathrm{PMI}}
+		
+		
+		% ============================================================================
+		%  §28  MATHEMATICAL NOTATION — CATEGORY 4: GOVERNANCE AND INFRASTRUCTURE
+		% ============================================================================
+		\newcommand{\Cproject}  {C_{\!\mathrm{project}}}
+		\newcommand{\Ixref}     {I_{\!\mathrm{xref}}}
+		\newcommand{\Rk}        {R_k}
+		
+		
+		% ============================================================================
+		%  §29  CONVENIENCE MACROS AND MISCELLANEOUS
+		% ============================================================================
+		
+		% ── Equation tagging (per-module) ────────────────────────────────────────────
+		%  Usage in module file: first set \renewcommand{\NSFCeqpfx}{A1}
+		%  Then: \eqtag{07}  →  produces  \tag{(A1-E07)}  and  \label{eq:A1-E07}
+		\newcommand{\eqtag}[1]{%
+			\tag{\texttt{\NSFCeqpfx-E#1}}\label{eq:\NSFCeqpfx-E#1}%
+		}
+		
+		% ── Check and cross marks ────────────────────────────────────────────────────
+		\newcommand{\cmark}{\ding{51}}   % ✓
+		\newcommand{\xmark}{\ding{55}}   % ✗
+		\newcommand{\checkitem}{\item[$\square$]}
+		
+		% ── Horizontal decorative rules ──────────────────────────────────────────────
+		\newcommand{\sectionrule}{%
+			\vspace{4pt}\noindent%
+			\textcolor{NSFCgold}{\rule{\linewidth}{0.5pt}}%
+			\vspace{4pt}}
+		\newcommand{\thickrule}{%
+			\vspace{4pt}\noindent%
+			\textcolor{NSFCblue}{\rule{\linewidth}{1.8pt}}%
+			\vspace{4pt}}
+		
+		% ── Margin annotations ───────────────────────────────────────────────────────
+		\newcommand{\finote}[1]{%
+			\marginnote{\footnotesize\itshape\color{NSFCgreen}#1}}
+		\newcommand{\mlnote}[1]{%
+			\marginnote{\footnotesize\itshape\color{NSFCpurple}#1}}
+		\newcommand{\warnote}[1]{%
+			\marginnote{\footnotesize\itshape\color{NSFCred}#1}}
+		
+		% ── Inline box shorthands ────────────────────────────────────────────────────
+		\newcommand{\milestone}[1]{\begin{milestonebox}#1\end{milestonebox}}
+		\newcommand{\fin}      [1]{\begin{financebox}#1\end{financebox}}
+		\newcommand{\ml}       [1]{\begin{mlbox}#1\end{mlbox}}
+		
+		% ── Academic abbreviations ───────────────────────────────────────────────────
+		\newcommand{\ie}  {i.e.\@}
+		\newcommand{\eg}  {e.g.\@}
+		\newcommand{\cf}  {cf.\@}
+		\newcommand{\etal}{\textit{et al.}}
+		
+		% ── Epigraph geometry ────────────────────────────────────────────────────────
+		\setlength{\epigraphwidth}{0.68\textwidth}
+		\setlength{\epigraphrule}{0pt}
+		\renewcommand{\epigraphflush}{flushright}
+		
+		
+		% ============================================================================
+		%  §30  GLOBAL SPACING (final overrides — must come after all packages)
+		% ============================================================================
+		\setlength{\parindent}{0pt}
+		\setlength{\parskip}{6pt plus 2pt minus 1pt}
+		\setstretch{1.15}
+		
+		
+		% ============================================================================
+		%  END OF PREAMBLE
+		% ============================================================================
+		
